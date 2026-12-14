@@ -75,22 +75,29 @@ Everything lives in a single, self-contained `index.html` file organized into mo
 ## Getting Started & Deployment
 
 ### Run Locally
-Because the app is completely self-contained in `index.html`, no build step is required:
 
-1. **Direct Browser Open:** Double-click `index.html` or open it directly in Chrome, Firefox, or Safari.
-2. **Local Static Server (recommended for testing `?og=1` and AudioContext consistently):**
-   ```bash
-   npx serve .
-   ```
-   Or use the **Live Server** extension in VS Code and click **Go Live**.
+```bash
+npm install
+npm run dev
+```
 
-### Deploy (Vercel, Netlify, or GitHub Pages)
-1. **Export the static OG image for social crawlers:**
-   Open the app locally, click **"Download OG Image"** at the bottom (or open `http://localhost:3000/?og=1` and click **Download PNG**), and save the file as `og-image.png` alongside `index.html`.
-   *(Social scrapers like Slack, Discord, and X/Twitter do not execute client-side JavaScript, so hosting a static `og-image.png` and pointing `og:image` / `twitter:image` to `https://your-domain.com/og-image.png` ensures rich link previews everywhere.)*
-2. **Deploy the folder:**
-   - **GitHub Pages:** Push `index.html`, `og-image.png`, and `README.md` to your repository and enable **Settings → Pages → Deploy from branch (`main`)**.
-   - **Netlify / Vercel:** Drag and drop the folder or connect the repository with no build command and output directory set to `.`.
+Open `http://localhost:3000`. Run `npm run build` to create the production `dist` folder.
+
+### Deploy to Vercel
+
+Import the repository in Vercel. The included `vercel.json` configures Vite automatically:
+
+- Build command: `npm run build`
+- Output directory: `dist`
+- Framework: Vite
+
+You can also deploy from the CLI:
+
+```bash
+npm install -g vercel
+vercel
+vercel --prod
+```
 
 ---
 
