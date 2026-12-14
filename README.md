@@ -19,7 +19,7 @@ Designed strictly around **Modern Neo-Brutalism**—zero gradients, zero glassmo
 - **Player Palette:** Electric Cobalt Blue (`#0055FF`) for **X**, Coral Red (`#FF3B30`) for **O**, Mint Green (`#2CEAA3`) for winning cell highlights and primary actions, and soft cream (`#FFF5B8`) for hover previews.
 - **Typography:** [`Bricolage Grotesque`](https://fonts.google.com/specimen/Bricolage+Grotesque) for bold geometric display text and [`JetBrains Mono`](https://fonts.google.com/specimen/JetBrains+Mono) with `tabular-nums` for score counters (with automatic system font fallbacks).
 
-![Game Preview](./og-image.png)
+![Game Preview](./public/og-image.png)
 
 ---
 
@@ -106,9 +106,9 @@ vercel --prod
 ### Project Structure
 ```text
 .
-├── index.html      # Complete self-contained application (HTML, CSS, JS, SVG favicon)
-├── og-image.png    # Exported 1200x630 Open Graph preview image (via "Download OG Image" / ?og=1)
-└── README.md       # Project documentation
+├── index.html             # Complete self-contained application (HTML, CSS, JS, SVG favicon)
+├── public/og-image.png    # 1200x630 Open Graph social share image
+└── README.md              # Project documentation
 ```
 
 ### Customization Guide

@@ -27,6 +27,23 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'inject-og-origin',
+        apply: 'build',
+        transformIndexHtml(html: string): string {
+          const rawHost =
+            process.env.SITE_URL ||
+            process.env.VERCEL_PROJECT_PRODUCTION_URL ||
+            process.env.VERCEL_URL;
+          if (!rawHost) {
+            return html;
+          }
+          const origin = rawHost.startsWith('http')
+            ? rawHost.replace(/\/+$/, '')
+            : `https://${rawHost.replace(/\/+$/, '')}`;
+          return html.replaceAll('https://tictactoe-orcin-six.vercel.app', origin);
+        },
+      },
     ],
     resolve: {
       alias: {
