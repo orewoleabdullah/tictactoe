@@ -1,0 +1,6 @@
+{
+  "name": "Neon Grid Tic-Tac-Toe",
+  "description": "A single-file cyberpunk neon and glassmorphism Tic-Tac-Toe game with PvP, Easy AI, Unbeatable Minimax AI, SVG animations, particle effects, and Web Audio sound synthesis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

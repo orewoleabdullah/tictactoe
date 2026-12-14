@@ -1,0 +1,2503 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tic-Tac-Toe — Bold Neo-Brutalist Edition</title>
+    <meta
+      name="description"
+      content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
+    />
+    <!-- Inline Neo-Brutalist SVG Favicon (zero external files) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%23FFD60A' stroke='%23111111' stroke-width='6'/%3E%3Cline x1='32' y1='6' x2='32' y2='58' stroke='%23111111' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='6' y1='32' x2='58' y2='32' stroke='%23111111' stroke-width='5' stroke-linecap='round'/%3E%3Cline x1='12' y1='12' x2='24' y2='24' stroke='%230055FF' stroke-width='5.5' stroke-linecap='round'/%3E%3Cline x1='24' y1='12' x2='12' y2='24' stroke='%230055FF' stroke-width='5.5' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='45' r='7' fill='none' stroke='%23FF3B30' stroke-width='5.5'/%3E%3C/svg%3E"
+    />
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tic-Tac-Toe" />
+    <meta property="og:title" content="Tic-Tac-Toe — Bold Neo-Brutalist Edition" />
+    <meta
+      property="og:description"
+      content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
+    />
+    <meta id="meta-og-url" property="og:url" content="" />
+    <meta id="meta-og-image" property="og:image" content="" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Neo-Brutalist Tic-Tac-Toe preview card showing a tilted board with Cobalt Blue X winning line and Coral Red O pieces on vibrant yellow."
+    />
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tic-Tac-Toe — Bold Neo-Brutalist Edition" />
+    <meta
+      name="twitter:description"
+      content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
+    />
+    <meta id="meta-twitter-image" name="twitter:image" content="" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Tic-Tac-Toe — Bold Neo-Brutalist Edition",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "All",
+        "description": "Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =====================================================================
+         1. NEO-BRUTALIST DESIGN TOKENS & RESET (NO GRADIENTS, NO BLUR)
+         ===================================================================== */
+      :root {
+        --bg-yellow: #ffd60a;
+        --bg-yellow-dot: #e5be00;
+        --surface-white: #ffffff;
+        --surface-offwhite: #faf9f6;
+        --hover-cream: #fff5b8;
+        --ink-black: #111111;
+        --cobalt-blue: #0055ff;
+        --coral-red: #ff3b30;
+        --mint-green: #2ceaa3;
+        --shadow-sm: 4px 4px 0px var(--ink-black);
+        --shadow-lg: 8px 8px 0px var(--ink-black);
+        --border-3: 3px solid var(--ink-black);
+        --border-4: 4px solid var(--ink-black);
+        --font-display: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+        --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        --ease-snap: cubic-bezier(0.2, 0.9, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        background-color: var(--bg-yellow);
+        color: var(--ink-black);
+        font-family: var(--font-display);
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      body {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100dvh;
+        padding: clamp(14px, 2.4vw, 28px) 16px;
+        /* Crisp SVG dot pattern in #E5BE00 (zero CSS gradients) */
+        background-color: var(--bg-yellow);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ccircle cx='4' cy='4' r='2' fill='%23E5BE00'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+      }
+
+      /* =====================================================================
+         2. GEOMETRIC CONFETTI CANVAS OVERLAY
+         ===================================================================== */
+      #confetti-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 30;
+        pointer-events: none;
+      }
+
+      /* =====================================================================
+         3. DUAL CORNER AUDIO TOGGLES & MAIN STAGE LAYOUT
+         ===================================================================== */
+      .audio-controls {
+        position: fixed;
+        top: clamp(12px, 2.2vw, 22px);
+        right: clamp(12px, 2.2vw, 22px);
+        z-index: 25;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .audio-btn {
+        width: 44px;
+        height: 44px;
+        border: var(--border-3);
+        border-radius: 10px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        box-shadow: var(--shadow-sm);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+      }
+
+      .audio-btn:hover {
+        background: var(--hover-cream);
+        transform: translate(1px, 1px);
+        box-shadow: 3px 3px 0px var(--ink-black);
+      }
+
+      .audio-btn:active {
+        transform: translate(4px, 4px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .audio-btn[aria-pressed='true'] {
+        background: var(--coral-red);
+        color: var(--surface-white);
+      }
+
+      .audio-btn svg {
+        width: 21px;
+        height: 21px;
+      }
+
+      .app-shell {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+        max-width: 432px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(12px, 1.9vh, 18px);
+      }
+
+      /* =====================================================================
+         4. HEADER & HARD-BORDERED GAME MODE SELECTOR
+         ===================================================================== */
+      .title-block {
+        text-align: center;
+        padding-inline: 48px;
+      }
+
+      .game-title {
+        font-size: clamp(1.95rem, 5vw, 2.65rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        text-wrap: balance;
+        color: var(--ink-black);
+      }
+
+      .game-title .mark-x {
+        color: var(--cobalt-blue);
+      }
+
+      .game-title .mark-o {
+        color: var(--coral-red);
+      }
+
+      .mode-selector {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+      }
+
+      .mode-btn {
+        flex: 1 1 auto;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: var(--border-3);
+        border-radius: 999px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        box-shadow: var(--shadow-sm);
+        font-family: var(--font-display);
+        font-size: clamp(0.78rem, 2.5vw, 0.9rem);
+        font-weight: 700;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease;
+      }
+
+      .mode-btn:hover:not([aria-pressed='true']) {
+        background: var(--hover-cream);
+        transform: translate(1px, 1px);
+        box-shadow: 3px 3px 0px var(--ink-black);
+      }
+
+      .mode-btn:active {
+        transform: translate(4px, 4px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .mode-btn[aria-pressed='true'] {
+        background: var(--ink-black);
+        color: var(--surface-white);
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0px var(--ink-black);
+      }
+
+      /* =====================================================================
+         5. SOLID-COLORED TURN & STATUS BADGE
+         ===================================================================== */
+      .status-badge-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 44px;
+        padding: 8px 22px;
+        border: var(--border-3);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        background: var(--cobalt-blue);
+        color: var(--surface-white);
+        transition: background-color 160ms ease, color 160ms ease, transform 160ms var(--ease-spring);
+      }
+
+      .status-badge-pill[data-tone='x'] {
+        background: var(--cobalt-blue);
+        color: var(--surface-white);
+      }
+
+      .status-badge-pill[data-tone='o'] {
+        background: var(--coral-red);
+        color: var(--surface-white);
+      }
+
+      .status-badge-pill[data-tone='draw'] {
+        background: var(--surface-white);
+        color: var(--ink-black);
+      }
+
+      .status-badge-pill[data-won='true'] {
+        background: var(--mint-green);
+        color: var(--ink-black);
+      }
+
+      .status-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+
+      .status-icon svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+
+      .thinking-spin {
+        animation: spinFast 0.8s linear infinite;
+        transform-origin: center;
+      }
+
+      @keyframes spinFast {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* =====================================================================
+         6. NEO-BRUTALIST GAME BOARD & INTERSECTING GRID LINES
+         ===================================================================== */
+      .board-frame {
+        position: relative;
+        width: clamp(276px, 82vw, 376px);
+        aspect-ratio: 1 / 1;
+        padding: clamp(14px, 3vw, 18px);
+        border: var(--border-4);
+        border-radius: 18px;
+        background: var(--surface-offwhite);
+        box-shadow: var(--shadow-lg);
+      }
+
+      .board-grid {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      /* Crisp rounded-cap jet-black grid lines */
+      .grid-lines-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 4;
+        pointer-events: none;
+      }
+
+      /* =====================================================================
+         7. CELLS, HOVER CREAM PREVIEW & ANIMATED SVG PIECES
+         ===================================================================== */
+      .cell {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        min-width: 44px;
+        min-height: 44px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        display: grid;
+        place-items: center;
+        padding: 18%;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color 120ms ease, opacity 180ms ease, transform 120ms var(--ease-spring);
+      }
+
+      .cell:disabled {
+        cursor: default;
+      }
+
+      .cell.winner {
+        background: var(--mint-green);
+      }
+
+      .cell.dimmed {
+        opacity: 0.45;
+      }
+
+      .cell svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        pointer-events: none;
+      }
+
+      .ghost-svg {
+        opacity: 0;
+        transform: scale(0.88);
+        transition: opacity 110ms ease, transform 140ms var(--ease-spring);
+      }
+
+      @media (hover: hover) {
+        .cell.empty:not(:disabled):hover {
+          background: var(--hover-cream);
+        }
+
+        .cell.empty:not(:disabled):hover .ghost-svg {
+          opacity: 0.34;
+          transform: scale(1);
+        }
+      }
+
+      .cell.empty:not(:disabled):focus-visible .ghost-svg {
+        opacity: 0.38;
+        transform: scale(1);
+      }
+
+      .cell.empty:not(:disabled):active {
+        transform: scale(0.94);
+      }
+
+      /* Bold Cobalt Blue X with snappy sequential spring draw */
+      .piece-x .stroke-1 {
+        stroke-dasharray: 76;
+        stroke-dashoffset: 76;
+        animation: drawStroke 170ms var(--ease-spring) forwards;
+      }
+
+      .piece-x .stroke-2 {
+        stroke-dasharray: 76;
+        stroke-dashoffset: 76;
+        animation: drawStroke 170ms var(--ease-spring) 115ms forwards;
+      }
+
+      /* Bold Coral Red O with smooth draw */
+      .piece-o .circle-stroke {
+        stroke-dasharray: 176;
+        stroke-dashoffset: 176;
+        transform: rotate(-90deg);
+        transform-origin: 50px 50px;
+        animation: drawCircle 260ms var(--ease-snap) forwards;
+      }
+
+      @keyframes drawStroke {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes drawCircle {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      /* =====================================================================
+         8. WINNING HIGH-CONTRAST JET-BLACK BAR OVERLAY
+         ===================================================================== */
+      .win-line-svg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 6;
+        pointer-events: none;
+        overflow: visible;
+      }
+
+      .win-bar {
+        fill: none;
+        stroke: var(--ink-black);
+        stroke-width: 14;
+        stroke-linecap: round;
+      }
+
+      .win-bar-animate {
+        animation: strikeBar 280ms var(--ease-spring) forwards;
+      }
+
+      @keyframes strikeBar {
+        from {
+          stroke-dashoffset: var(--beam-len, 360);
+        }
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      /* =====================================================================
+         9. SCOREBOARD CARDS & TACTILE ACTION BUTTONS
+         ===================================================================== */
+      .scoreboard {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .score-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        padding: 10px 8px;
+        border: var(--border-3);
+        border-radius: 14px;
+        background: var(--surface-white);
+        box-shadow: var(--shadow-sm);
+        transition: transform 140ms var(--ease-spring), background-color 140ms ease;
+      }
+
+      .score-card.x-card.active-turn {
+        background: var(--cobalt-blue);
+        color: var(--surface-white);
+      }
+
+      .score-card.o-card.active-turn {
+        background: var(--coral-red);
+        color: var(--surface-white);
+      }
+
+      .score-card.bump {
+        animation: cardPop 280ms var(--ease-spring);
+      }
+
+      @keyframes cardPop {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.06);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .score-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .score-card.x-card:not(.active-turn) .score-label {
+        color: var(--cobalt-blue);
+      }
+
+      .score-card.o-card:not(.active-turn) .score-label {
+        color: var(--coral-red);
+      }
+
+      .score-card.d-card .score-label {
+        color: var(--ink-black);
+      }
+
+      .score-value {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+        font-size: clamp(1.35rem, 4vw, 1.65rem);
+        font-weight: 700;
+        line-height: 1.1;
+      }
+
+      .actions-row {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .action-btn {
+        min-height: 46px;
+        padding: 10px 16px;
+        border: var(--border-3);
+        border-radius: 12px;
+        box-shadow: var(--shadow-sm);
+        font-family: var(--font-display);
+        font-size: 0.94rem;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 85ms ease, box-shadow 85ms ease, background-color 120ms ease;
+      }
+
+      .action-btn.primary {
+        background: var(--mint-green);
+        color: var(--ink-black);
+      }
+
+      .action-btn.secondary {
+        background: var(--surface-white);
+        color: var(--ink-black);
+      }
+
+      .action-btn:hover {
+        transform: translate(1px, 1px);
+        box-shadow: 3px 3px 0px var(--ink-black);
+      }
+
+      .action-btn.secondary:hover {
+        background: var(--hover-cream);
+      }
+
+      .action-btn:active {
+        transform: translate(4px, 4px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--cobalt-blue);
+        outline-offset: 3px;
+      }
+
+      /* =====================================================================
+         10. UNOBTRUSIVE SHARE FOOTER & OG PREVIEW MODAL (?og=1)
+         ===================================================================== */
+      .share-footer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 2px;
+      }
+
+      .og-download-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--ink-black);
+        text-decoration: none;
+        opacity: 0.75;
+        transition: opacity 120ms ease, background-color 120ms ease;
+      }
+
+      .og-download-link:hover {
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      .og-download-link svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      .og-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 40;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: rgba(17, 17, 17, 0.72);
+      }
+
+      .og-modal-card {
+        width: 100%;
+        max-width: 680px;
+        padding: 20px;
+        border: var(--border-4);
+        border-radius: 18px;
+        background: var(--surface-white);
+        box-shadow: var(--shadow-lg);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .og-modal-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .og-modal-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--ink-black);
+      }
+
+      .og-preview-img {
+        width: 100%;
+        height: auto;
+        display: block;
+        border: var(--border-3);
+        border-radius: 10px;
+      }
+
+      .og-modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      /* =====================================================================
+         11. REDUCED MOTION & MOBILE RESPONSIVENESS
+         ===================================================================== */
+      @media (prefers-reduced-motion: reduce) {
+        .thinking-spin,
+        .score-card.bump {
+          animation: none !important;
+        }
+        .piece-x .stroke-1,
+        .piece-x .stroke-2,
+        .piece-o .circle-stroke,
+        .win-bar-animate {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding-top: 62px;
+        }
+        .app-shell {
+          gap: 11px;
+        }
+        .mode-btn {
+          padding: 8px 8px;
+          font-size: 0.78rem;
+        }
+        .score-card {
+          padding: 9px 6px;
+        }
+      }
+    </style>
+  </head>
+  <body data-state="playing" data-music="on" data-sfx="on">
+    <!-- Crisp geometric confetti overlay canvas -->
+    <canvas id="confetti-canvas" data-testid="bg-canvas" aria-hidden="true"></canvas>
+
+    <!-- Dual Neo-Brutalist corner audio controls (Music + SFX) -->
+    <div class="audio-controls" role="group" aria-label="Audio controls">
+      <button
+        id="music-toggle"
+        class="audio-btn"
+        type="button"
+        aria-label="Mute music"
+        aria-pressed="false"
+        title="Toggle background music (M)"
+      >
+        <svg
+          id="music-icon-on"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+        <svg
+          id="music-icon-off"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden
+        >
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+          <line x1="2" y1="2" x2="22" y2="22"></line>
+        </svg>
+      </button>
+
+      <button
+        id="sfx-toggle"
+        class="audio-btn"
+        type="button"
+        aria-label="Mute sound effects"
+        aria-pressed="false"
+        title="Toggle sound effects (S)"
+      >
+        <svg
+          id="sfx-icon-on"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+        <svg
+          id="sfx-icon-off"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          hidden
+        >
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="22" y1="9" x2="16" y2="15"></line>
+          <line x1="16" y1="9" x2="22" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+
+    <main class="app-shell">
+      <header class="title-block">
+        <h1 class="game-title">
+          Tic-<span class="mark-x">Tac</span>-<span class="mark-o">Toe</span>
+        </h1>
+      </header>
+
+      <!-- Tactile hard-bordered mode buttons -->
+      <div class="mode-selector" role="group" aria-label="Game mode">
+        <button class="mode-btn" type="button" data-mode="pvp" aria-pressed="true">
+          PvP
+        </button>
+        <button class="mode-btn" type="button" data-mode="ai-easy" aria-pressed="false">
+          vs AI (Easy)
+        </button>
+        <button class="mode-btn" type="button" data-mode="ai-unbeatable" aria-pressed="false">
+          vs AI (Unbeatable)
+        </button>
+      </div>
+
+      <!-- Solid-filled Neo-Brutalist turn / outcome badge -->
+      <div
+        id="status-pill"
+        class="status-badge-pill"
+        data-tone="x"
+        data-won="false"
+        role="status"
+        aria-live="polite"
+      >
+        <span id="status-badge" class="status-icon" aria-hidden="true"></span>
+        <span id="status-text">Player X's Turn</span>
+      </div>
+
+      <!-- Solid off-white 3x3 board with thick 4px border & 8px offset shadow -->
+      <section class="board-frame" id="board-frame" data-turn="X" aria-label="Tic-Tac-Toe Board">
+        <div class="board-grid" id="board-grid">
+          <!-- Thick solid jet-black intersecting grid lines with rounded caps -->
+          <svg class="grid-lines-svg" viewBox="0 0 300 300" aria-hidden="true">
+            <line x1="100" y1="8" x2="100" y2="292" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+            <line x1="200" y1="8" x2="200" y2="292" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+            <line x1="8" y1="100" x2="292" y2="100" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+            <line x1="8" y1="200" x2="292" y2="200" stroke="#111111" stroke-width="6" stroke-linecap="round" />
+          </svg>
+
+          <!-- 9 interactive cells generated cleanly by JS -->
+          <svg
+            id="win-line-svg"
+            class="win-line-svg"
+            data-testid="win-line"
+            viewBox="0 0 300 300"
+            aria-hidden="true"
+            hidden
+          >
+            <line id="win-bar" class="win-bar" x1="0" y1="0" x2="0" y2="0" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Crisp white Neo-Brutalist scoreboard cards -->
+      <section class="scoreboard" aria-label="Scoreboard">
+        <div class="score-card x-card active-turn" id="card-x">
+          <span class="score-label" id="label-x">Player X</span>
+          <span class="score-value" id="score-x">0</span>
+        </div>
+        <div class="score-card d-card" id="card-d">
+          <span class="score-label">Draws</span>
+          <span class="score-value" id="score-d">0</span>
+        </div>
+        <div class="score-card o-card" id="card-o">
+          <span class="score-label" id="label-o">Player O</span>
+          <span class="score-value" id="score-o">0</span>
+        </div>
+      </section>
+
+      <!-- Tactile press-down round & score controls -->
+      <div class="actions-row">
+        <button id="new-round-btn" class="action-btn primary" type="button">
+          New Round
+        </button>
+        <button id="reset-scores-btn" class="action-btn secondary" type="button">
+          Reset Scores
+        </button>
+      </div>
+
+      <!-- Unobtrusive OG image download utility -->
+      <footer class="share-footer">
+        <a
+          id="download-og-link"
+          class="og-download-link"
+          href="#download-og"
+          download="tic-tac-toe-og.png"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download OG Image</span>
+        </a>
+      </footer>
+    </main>
+
+    <!-- Optional ?og=1 Preview Modal -->
+    <div
+      id="og-modal"
+      class="og-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="og-modal-title"
+      hidden
+    >
+      <div class="og-modal-card">
+        <div class="og-modal-header">
+          <h2 id="og-modal-title" class="og-modal-title">Open Graph Preview (1200 x 630)</h2>
+        </div>
+        <img
+          id="og-preview-img"
+          class="og-preview-img"
+          alt="Generated 1200x630 Open Graph preview image for Tic-Tac-Toe"
+          width="1200"
+          height="630"
+        />
+        <div class="og-modal-actions">
+          <a
+            id="og-modal-download"
+            class="action-btn primary"
+            href="#download-og"
+            download="tic-tac-toe-og.png"
+            style="text-decoration: none; display: inline-flex; align-items: center;"
+          >
+            Download PNG
+          </a>
+          <button id="og-modal-close" class="action-btn secondary" type="button">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        /* ===================================================================
+           1. CONSTANTS & SVG PIECE FACTORIES
+           =================================================================== */
+        const WIN_LINES = [
+          [0, 1, 2],
+          [3, 4, 5],
+          [6, 7, 8],
+          [0, 3, 6],
+          [1, 4, 7],
+          [2, 5, 8],
+          [0, 4, 8],
+          [2, 4, 6],
+        ];
+
+        // Coordinates for each winning bar inside the 300x300 viewBox
+        const WIN_COORDS = [
+          { x1: 20, y1: 48, x2: 280, y2: 48 },
+          { x1: 20, y1: 150, x2: 280, y2: 150 },
+          { x1: 20, y1: 252, x2: 280, y2: 252 },
+          { x1: 48, y1: 20, x2: 48, y2: 280 },
+          { x1: 150, y1: 20, x2: 150, y2: 280 },
+          { x1: 252, y1: 20, x2: 252, y2: 280 },
+          { x1: 24, y1: 24, x2: 276, y2: 276 },
+          { x1: 276, y1: 24, x2: 24, y2: 276 },
+        ];
+
+        const SVG_NS = 'http://www.w3.org/2000/svg';
+
+        function createSvgElement(tag, attrs = {}) {
+          const el = document.createElementNS(SVG_NS, tag);
+          for (const [k, v] of Object.entries(attrs)) {
+            el.setAttribute(k, String(v));
+          }
+          return el;
+        }
+
+        function createPieceSvg(player, isGhost = false) {
+          const svg = createSvgElement('svg', {
+            viewBox: '0 0 100 100',
+            'aria-hidden': 'true',
+          });
+
+          if (isGhost) {
+            svg.classList.add('ghost-svg');
+          }
+
+          if (player === 'X') {
+            svg.classList.add('piece-x');
+            svg.appendChild(
+              createSvgElement('line', {
+                x1: 23,
+                y1: 23,
+                x2: 77,
+                y2: 77,
+                stroke: '#0055FF',
+                'stroke-width': 13,
+                'stroke-linecap': 'round',
+                class: isGhost ? '' : 'stroke-1',
+              })
+            );
+            svg.appendChild(
+              createSvgElement('line', {
+                x1: 77,
+                y1: 23,
+                x2: 23,
+                y2: 77,
+                stroke: '#0055FF',
+                'stroke-width': 13,
+                'stroke-linecap': 'round',
+                class: isGhost ? '' : 'stroke-2',
+              })
+            );
+          } else {
+            svg.classList.add('piece-o');
+            svg.appendChild(
+              createSvgElement('circle', {
+                cx: 50,
+                cy: 50,
+                r: 28,
+                fill: 'none',
+                stroke: '#FF3B30',
+                'stroke-width': 13,
+                'stroke-linecap': 'round',
+                class: isGhost ? '' : 'circle-stroke',
+              })
+            );
+          }
+
+          return svg;
+        }
+
+        function createStatusIconSvg(mode, strokeColor) {
+          const svg = createSvgElement('svg', { viewBox: '0 0 24 24' });
+
+          if (mode === 'thinking') {
+            svg.classList.add('thinking-spin');
+            svg.appendChild(
+              createSvgElement('circle', {
+                cx: 12,
+                cy: 12,
+                r: 8.5,
+                fill: 'none',
+                stroke: 'rgba(255,255,255,0.35)',
+                'stroke-width': 3,
+              })
+            );
+            svg.appendChild(
+              createSvgElement('path', {
+                d: 'M12 3.5a8.5 8.5 0 0 1 8.5 8.5',
+                fill: 'none',
+                stroke: strokeColor,
+                'stroke-width': 3,
+                'stroke-linecap': 'round',
+              })
+            );
+            return svg;
+          }
+
+          if (mode === 'x') {
+            svg.appendChild(
+              createSvgElement('line', {
+                x1: 5,
+                y1: 5,
+                x2: 19,
+                y2: 19,
+                stroke: strokeColor,
+                'stroke-width': 3.5,
+                'stroke-linecap': 'round',
+              })
+            );
+            svg.appendChild(
+              createSvgElement('line', {
+                x1: 19,
+                y1: 5,
+                x2: 5,
+                y2: 19,
+                stroke: strokeColor,
+                'stroke-width': 3.5,
+                'stroke-linecap': 'round',
+              })
+            );
+          } else if (mode === 'o') {
+            svg.appendChild(
+              createSvgElement('circle', {
+                cx: 12,
+                cy: 12,
+                r: 7,
+                fill: 'none',
+                stroke: strokeColor,
+                'stroke-width': 3.5,
+              })
+            );
+          } else {
+            svg.appendChild(
+              createSvgElement('line', {
+                x1: 5,
+                y1: 9,
+                x2: 19,
+                y2: 9,
+                stroke: strokeColor,
+                'stroke-width': 3,
+                'stroke-linecap': 'round',
+              })
+            );
+            svg.appendChild(
+              createSvgElement('line', {
+                x1: 5,
+                y1: 15,
+                x2: 19,
+                y2: 15,
+                stroke: strokeColor,
+                'stroke-width': 3,
+                'stroke-linecap': 'round',
+              })
+            );
+          }
+
+          return svg;
+        }
+
+        /* ===================================================================
+           2. PROCEDURAL LO-FI MUSIC & ARCADE SFX WEB AUDIO ENGINE
+           =================================================================== */
+        const AudioEngine = (() => {
+          let ctx = null;
+          let sfxMuted = false;
+          let musicMuted = false;
+          let musicPlaying = false;
+
+          let musicMasterGain = null;
+          let padFilter = null;
+          let pluckFilter = null;
+          let schedulerTimerId = null;
+          let fadeStopTimerId = null;
+          let nextStepTime = 0;
+          let currentStep = 0; // 0..31 (4 bars x 8 eighth-notes)
+          let loopIteration = 0;
+
+          const TARGET_MUSIC_GAIN = 0.15; // Subtle 15% master gain
+          const DUCKED_MUSIC_GAIN = 0.075; // ~50% dip on victory
+          const BPM = 88;
+          const EIGHTH_SEC = 60 / BPM / 2;
+          const STEPS_PER_BAR = 8;
+          const TOTAL_BARS = 4;
+          const LOOKAHEAD_SEC = 0.25;
+
+          // Warm 4-bar lo-fi progression: Fmaj7 -> Em7 -> Dm7 -> Cmaj7
+          const PROGRESSION = [
+            {
+              root: 87.31, // F2
+              pad: [174.61, 220.0, 261.63, 329.63],
+              melody: [349.23, 440.0, 523.25, 659.25, 587.33],
+            },
+            {
+              root: 82.41, // E2
+              pad: [164.81, 196.0, 246.94, 293.66],
+              melody: [329.63, 392.0, 493.88, 587.33, 523.25],
+            },
+            {
+              root: 73.42, // D2
+              pad: [146.83, 174.61, 220.0, 261.63],
+              melody: [293.66, 349.23, 440.0, 523.25, 659.25],
+            },
+            {
+              root: 65.41, // C2
+              pad: [130.81, 164.81, 196.0, 246.94],
+              melody: [261.63, 329.63, 392.0, 493.88, 523.25],
+            },
+          ];
+
+          // Base pluck step pattern across 8 eighth-notes per bar
+          const BASE_PLUCK_MAP = [0, -1, 2, 1, -1, 3, 2, -1];
+          const ALT_PLUCK_MAP = [1, -1, 3, 2, 4, -1, 1, -1];
+
+          function getOrCreateContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!ctx) {
+              ctx = new AudioCtx();
+              musicMasterGain = ctx.createGain();
+              musicMasterGain.gain.setValueAtTime(0.0001, ctx.currentTime);
+              musicMasterGain.connect(ctx.destination);
+
+              padFilter = ctx.createBiquadFilter();
+              padFilter.type = 'lowpass';
+              padFilter.frequency.setValueAtTime(800, ctx.currentTime);
+              padFilter.Q.setValueAtTime(0.6, ctx.currentTime);
+              padFilter.connect(musicMasterGain);
+
+              pluckFilter = ctx.createBiquadFilter();
+              pluckFilter.type = 'lowpass';
+              pluckFilter.frequency.setValueAtTime(1450, ctx.currentTime);
+              pluckFilter.Q.setValueAtTime(0.8, ctx.currentTime);
+              pluckFilter.connect(musicMasterGain);
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume()
+                .then(() => {
+                  if (musicPlaying && !musicMuted && ctx) {
+                    nextStepTime = Math.max(nextStepTime, ctx.currentTime + 0.02);
+                    runScheduler();
+                  }
+                })
+                .catch(() => {});
+            }
+            return ctx;
+          }
+
+          /* ----- Procedural Music Voices ----- */
+          function schedulePadChord(ac, chordFreqs, startTime) {
+            const barDur = EIGHTH_SEC * STEPS_PER_BAR;
+            const attack = 0.22;
+            const release = 0.55;
+            const noteGain = 0.16 / chordFreqs.length;
+
+            chordFreqs.forEach((freq) => {
+              const sineOsc = ac.createOscillator();
+              const triOsc = ac.createOscillator();
+              const env = ac.createGain();
+
+              sineOsc.type = 'sine';
+              sineOsc.frequency.setValueAtTime(freq, startTime);
+
+              triOsc.type = 'triangle';
+              triOsc.frequency.setValueAtTime(freq, startTime);
+
+              const triMix = ac.createGain();
+              triMix.gain.setValueAtTime(0.28, startTime);
+
+              env.gain.setValueAtTime(0.0001, startTime);
+              env.gain.linearRampToValueAtTime(noteGain, startTime + attack);
+              env.gain.setValueAtTime(noteGain * 0.85, startTime + barDur - release);
+              env.gain.exponentialRampToValueAtTime(0.0001, startTime + barDur);
+
+              sineOsc.connect(env);
+              triOsc.connect(triMix);
+              triMix.connect(env);
+              env.connect(padFilter);
+
+              sineOsc.start(startTime);
+              triOsc.start(startTime);
+              sineOsc.stop(startTime + barDur + 0.05);
+              triOsc.stop(startTime + barDur + 0.05);
+            });
+          }
+
+          function scheduleSubBass(ac, rootFreq, startTime) {
+            const dur = EIGHTH_SEC * 4.5;
+            const osc = ac.createOscillator();
+            const env = ac.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(rootFreq, startTime);
+
+            env.gain.setValueAtTime(0.0001, startTime);
+            env.gain.linearRampToValueAtTime(0.26, startTime + 0.06);
+            env.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+            osc.connect(env);
+            env.connect(musicMasterGain);
+            osc.start(startTime);
+            osc.stop(startTime + dur + 0.05);
+          }
+
+          function schedulePluckNote(ac, freq, startTime) {
+            const dur = 0.48;
+            const osc = ac.createOscillator();
+            const env = ac.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, startTime);
+
+            env.gain.setValueAtTime(0.0001, startTime);
+            env.gain.linearRampToValueAtTime(0.14, startTime + 0.015);
+            env.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+            osc.connect(env);
+            env.connect(pluckFilter);
+            osc.start(startTime);
+            osc.stop(startTime + dur + 0.04);
+          }
+
+          function scheduleStep(ac, step, time) {
+            const barIdx = Math.floor(step / STEPS_PER_BAR);
+            const stepInBar = step % STEPS_PER_BAR;
+            const chord = PROGRESSION[barIdx];
+
+            // Beat 1 of each bar: warm Rhodes pad + soft sub-bass pulse
+            if (stepInBar === 0) {
+              schedulePadChord(ac, chord.pad, time);
+              scheduleSubBass(ac, chord.root, time);
+            }
+
+            // Subtle pluck arpeggio with gentle variation on alternate loops
+            const isAltLoop = loopIteration % 2 === 1;
+            const pattern = isAltLoop && barIdx % 2 === 1 ? ALT_PLUCK_MAP : BASE_PLUCK_MAP;
+            let noteIdx = pattern[stepInBar];
+
+            if (noteIdx >= 0) {
+              // Slight organic variation so loops stay fresh
+              if (Math.random() < 0.18) {
+                noteIdx = (noteIdx + 1) % chord.melody.length;
+              }
+              const freq = chord.melody[noteIdx];
+              const octaveShift = isAltLoop && stepInBar === 5 && Math.random() < 0.35 ? 2 : 1;
+              schedulePluckNote(ac, freq * octaveShift, time);
+            }
+          }
+
+          function runScheduler() {
+            if (!musicPlaying || musicMuted || !ctx) return;
+            if (document.hidden || ctx.state !== 'running') return;
+
+            while (nextStepTime < ctx.currentTime + LOOKAHEAD_SEC) {
+              scheduleStep(ctx, currentStep, nextStepTime);
+              nextStepTime += EIGHTH_SEC;
+              currentStep += 1;
+              if (currentStep >= STEPS_PER_BAR * TOTAL_BARS) {
+                currentStep = 0;
+                loopIteration += 1;
+              }
+            }
+          }
+
+          function startMusic() {
+            if (musicMuted) return;
+            const ac = getOrCreateContext();
+            if (!ac) return;
+
+            if (fadeStopTimerId !== null) {
+              clearTimeout(fadeStopTimerId);
+              fadeStopTimerId = null;
+            }
+
+            const now = ac.currentTime;
+            musicMasterGain.gain.cancelScheduledValues(now);
+            musicMasterGain.gain.setValueAtTime(
+              Math.max(0.0001, musicMasterGain.gain.value),
+              now
+            );
+            musicMasterGain.gain.linearRampToValueAtTime(TARGET_MUSIC_GAIN, now + 0.3);
+
+            if (!musicPlaying) {
+              musicPlaying = true;
+              currentStep = 0;
+              nextStepTime = now + 0.04;
+              if (schedulerTimerId === null) {
+                schedulerTimerId = window.setInterval(runScheduler, 90);
+              }
+              runScheduler();
+            }
+          }
+
+          function stopMusic() {
+            if (!ctx || !musicMasterGain) {
+              musicPlaying = false;
+              return;
+            }
+            const now = ctx.currentTime;
+            musicMasterGain.gain.cancelScheduledValues(now);
+            musicMasterGain.gain.setValueAtTime(
+              Math.max(0.0001, musicMasterGain.gain.value),
+              now
+            );
+            musicMasterGain.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+
+            if (fadeStopTimerId !== null) clearTimeout(fadeStopTimerId);
+            fadeStopTimerId = window.setTimeout(() => {
+              fadeStopTimerId = null;
+              if (musicMuted) {
+                musicPlaying = false;
+                if (schedulerTimerId !== null) {
+                  clearInterval(schedulerTimerId);
+                  schedulerTimerId = null;
+                }
+              }
+            }, 320);
+          }
+
+          function duckMusicForVictory() {
+            if (musicMuted || !musicPlaying || !ctx || !musicMasterGain) return;
+            const now = ctx.currentTime;
+            musicMasterGain.gain.cancelScheduledValues(now);
+            musicMasterGain.gain.setValueAtTime(
+              Math.max(0.0001, musicMasterGain.gain.value),
+              now
+            );
+            musicMasterGain.gain.linearRampToValueAtTime(DUCKED_MUSIC_GAIN, now + 0.08);
+            musicMasterGain.gain.setValueAtTime(DUCKED_MUSIC_GAIN, now + 1.5);
+            musicMasterGain.gain.linearRampToValueAtTime(TARGET_MUSIC_GAIN, now + 1.95);
+          }
+
+          /* ----- Arcade SFX Voices ----- */
+          function playTone({
+            freqStart,
+            freqEnd,
+            duration,
+            type = 'square',
+            gainPeak = 0.12,
+            delay = 0,
+          }) {
+            if (sfxMuted) return;
+            const ac = getOrCreateContext();
+            if (!ac) return;
+
+            const start = ac.currentTime + delay;
+            const osc = ac.createOscillator();
+            const gain = ac.createGain();
+
+            osc.type = type;
+            osc.frequency.setValueAtTime(freqStart, start);
+            if (freqEnd && freqEnd !== freqStart) {
+              osc.frequency.exponentialRampToValueAtTime(freqEnd, start + duration);
+            }
+
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(gainPeak, start + 0.01);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+
+            osc.connect(gain);
+            gain.connect(ac.destination);
+            osc.start(start);
+            osc.stop(start + duration + 0.02);
+          }
+
+          function playMove(player) {
+            if (player === 'X') {
+              playTone({
+                freqStart: 620,
+                freqEnd: 940,
+                duration: 0.08,
+                type: 'square',
+                gainPeak: 0.09,
+              });
+            } else {
+              playTone({
+                freqStart: 260,
+                freqEnd: 115,
+                duration: 0.11,
+                type: 'triangle',
+                gainPeak: 0.18,
+              });
+            }
+          }
+
+          function playWin() {
+            duckMusicForVictory();
+            const notes = [523.25, 659.25, 783.99, 1046.5];
+            notes.forEach((freq, idx) => {
+              playTone({
+                freqStart: freq,
+                freqEnd: freq,
+                duration: idx === notes.length - 1 ? 0.26 : 0.11,
+                type: 'square',
+                gainPeak: 0.09,
+                delay: idx * 0.075,
+              });
+            });
+          }
+
+          function playDraw() {
+            playTone({
+              freqStart: 220,
+              freqEnd: 196,
+              duration: 0.14,
+              type: 'triangle',
+              gainPeak: 0.14,
+              delay: 0,
+            });
+            playTone({
+              freqStart: 174.61,
+              freqEnd: 146.83,
+              duration: 0.22,
+              type: 'triangle',
+              gainPeak: 0.14,
+              delay: 0.14,
+            });
+          }
+
+          function playClick() {
+            playTone({
+              freqStart: 500,
+              freqEnd: 620,
+              duration: 0.045,
+              type: 'square',
+              gainPeak: 0.06,
+            });
+          }
+
+          function setMusicMuted(value) {
+            musicMuted = Boolean(value);
+            if (musicMuted) {
+              stopMusic();
+            } else {
+              startMusic();
+            }
+          }
+
+          function setSfxMuted(value) {
+            sfxMuted = Boolean(value);
+          }
+
+          function isMusicMuted() {
+            return musicMuted;
+          }
+
+          function isSfxMuted() {
+            return sfxMuted;
+          }
+
+          function unlockOnGesture() {
+            if (!musicMuted && !musicPlaying) {
+              startMusic();
+            } else if (!sfxMuted || !musicMuted) {
+              getOrCreateContext();
+            }
+          }
+
+          document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && ctx && musicPlaying && !musicMuted) {
+              if (ctx.state === 'suspended') {
+                ctx.resume().catch(() => {});
+              }
+              nextStepTime = ctx.currentTime + 0.06;
+            }
+          });
+
+          return {
+            playMove,
+            playWin,
+            playDraw,
+            playClick,
+            setMusicMuted,
+            setSfxMuted,
+            isMusicMuted,
+            isSfxMuted,
+            unlockOnGesture,
+          };
+        })();
+
+        /* ===================================================================
+           3. FLAT-COLORED GEOMETRIC CONFETTI SYSTEM (NO GRADIENTS, NO BLUR)
+           =================================================================== */
+        const ConfettiSystem = (() => {
+          const canvas = document.getElementById('confetti-canvas');
+          const ctx = canvas.getContext('2d');
+          const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+          const COLORS = ['#111111', '#FFFFFF', '#0055FF', '#FF3B30'];
+          const SHAPES = ['square', 'triangle', 'circle'];
+          const particles = [];
+          const MAX_PARTICLES = 165;
+
+          let width = 0;
+          let height = 0;
+          let dpr = 1;
+          let rafId = null;
+
+          function resize() {
+            dpr = Math.min(window.devicePixelRatio || 1, 2);
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          }
+
+          function burstFromPoints(points) {
+            if (prefersReduced.matches) return;
+
+            for (const pt of points) {
+              for (let i = 0; i < 34; i++) {
+                if (particles.length >= MAX_PARTICLES) {
+                  particles.shift();
+                }
+                const angle = Math.random() * Math.PI * 2;
+                const speed = 3.2 + Math.random() * 7.2;
+                particles.push({
+                  x: pt.x,
+                  y: pt.y,
+                  vx: Math.cos(angle) * speed,
+                  vy: Math.sin(angle) * speed - 3.2,
+                  size: 6 + Math.random() * 6.5,
+                  rotation: Math.random() * Math.PI * 2,
+                  vRot: (Math.random() - 0.5) * 0.24,
+                  color: COLORS[Math.floor(Math.random() * COLORS.length)],
+                  shape: SHAPES[Math.floor(Math.random() * SHAPES.length)],
+                  life: 1,
+                  decay: 0.011 + Math.random() * 0.008,
+                });
+              }
+            }
+
+            if (rafId === null) {
+              rafId = requestAnimationFrame(tick);
+            }
+          }
+
+          function tick() {
+            ctx.clearRect(0, 0, width, height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+              const p = particles[i];
+              p.x += p.vx;
+              p.y += p.vy;
+              p.vy += 0.22; // snappy gravity
+              p.vx *= 0.985;
+              p.rotation += p.vRot;
+              p.life -= p.decay;
+
+              if (p.life <= 0 || p.y > height + 40) {
+                particles.splice(i, 1);
+                continue;
+              }
+
+              ctx.save();
+              ctx.translate(p.x, p.y);
+              ctx.rotate(p.rotation);
+              ctx.fillStyle = p.color;
+              ctx.strokeStyle = '#111111';
+              ctx.lineWidth = 1.5;
+
+              const s = p.size;
+              if (p.shape === 'square') {
+                ctx.fillRect(-s / 2, -s / 2, s, s);
+                if (p.color === '#FFFFFF') {
+                  ctx.strokeRect(-s / 2, -s / 2, s, s);
+                }
+              } else if (p.shape === 'circle') {
+                ctx.beginPath();
+                ctx.arc(0, 0, s * 0.48, 0, Math.PI * 2);
+                ctx.fill();
+                if (p.color === '#FFFFFF') {
+                  ctx.stroke();
+                }
+              } else {
+                const h = s * 0.95;
+                ctx.beginPath();
+                ctx.moveTo(0, -h * 0.6);
+                ctx.lineTo(s * 0.58, h * 0.45);
+                ctx.lineTo(-s * 0.58, h * 0.45);
+                ctx.closePath();
+                ctx.fill();
+                if (p.color === '#FFFFFF') {
+                  ctx.stroke();
+                }
+              }
+              ctx.restore();
+            }
+
+            if (particles.length > 0) {
+              rafId = requestAnimationFrame(tick);
+            } else {
+              rafId = null;
+            }
+          }
+
+          function clear() {
+            particles.length = 0;
+            ctx.clearRect(0, 0, width, height);
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+          }
+
+          function init() {
+            resize();
+            window.addEventListener('resize', resize);
+          }
+
+          return { init, burstFromPoints, clear };
+        })();
+
+        /* ===================================================================
+           4. GAME RULES & AI ENGINE (EASY + ALPHA-BETA MINIMAX)
+           =================================================================== */
+        const GameEngine = (() => {
+          function checkWinner(board) {
+            for (let i = 0; i < WIN_LINES.length; i++) {
+              const [a, b, c] = WIN_LINES[i];
+              const mark = board[a];
+              if (mark && mark === board[b] && mark === board[c]) {
+                return { winner: mark, line: WIN_LINES[i], lineIndex: i };
+              }
+            }
+            return null;
+          }
+
+          function isBoardFull(board) {
+            for (let i = 0; i < 9; i++) {
+              if (board[i] === null) return false;
+            }
+            return true;
+          }
+
+          function getAvailableMoves(board) {
+            const moves = [];
+            for (let i = 0; i < 9; i++) {
+              if (board[i] === null) moves.push(i);
+            }
+            return moves;
+          }
+
+          function findImmediateWin(board, player) {
+            for (let i = 0; i < 9; i++) {
+              if (board[i] === null) {
+                board[i] = player;
+                const won = checkWinner(board);
+                board[i] = null;
+                if (won && won.winner === player) return i;
+              }
+            }
+            return -1;
+          }
+
+          function chooseEasyMove(board, aiPlayer = 'O') {
+            const available = getAvailableMoves(board);
+            if (available.length === 0) return -1;
+
+            const copy = board.slice();
+            const human = aiPlayer === 'O' ? 'X' : 'O';
+
+            const winIdx = findImmediateWin(copy, aiPlayer);
+            if (winIdx !== -1 && Math.random() < 0.7) {
+              return winIdx;
+            }
+
+            const blockIdx = findImmediateWin(copy, human);
+            if (blockIdx !== -1 && Math.random() < 0.45) {
+              return blockIdx;
+            }
+
+            return available[Math.floor(Math.random() * available.length)];
+          }
+
+          function minimax(board, depth, isMax, alpha, beta, aiPlayer, humanPlayer) {
+            const win = checkWinner(board);
+            if (win) {
+              return win.winner === aiPlayer ? 10 - depth : depth - 10;
+            }
+            if (isBoardFull(board)) {
+              return 0;
+            }
+
+            if (isMax) {
+              let best = -Infinity;
+              for (let i = 0; i < 9; i++) {
+                if (board[i] === null) {
+                  board[i] = aiPlayer;
+                  const score = minimax(board, depth + 1, false, alpha, beta, aiPlayer, humanPlayer);
+                  board[i] = null;
+                  if (score > best) best = score;
+                  if (score > alpha) alpha = score;
+                  if (beta <= alpha) break;
+                }
+              }
+              return best;
+            } else {
+              let best = Infinity;
+              for (let i = 0; i < 9; i++) {
+                if (board[i] === null) {
+                  board[i] = humanPlayer;
+                  const score = minimax(board, depth + 1, true, alpha, beta, aiPlayer, humanPlayer);
+                  board[i] = null;
+                  if (score < best) best = score;
+                  if (score < beta) beta = score;
+                  if (beta <= alpha) break;
+                }
+              }
+              return best;
+            }
+          }
+
+          function chooseUnbeatableMove(board, aiPlayer = 'O') {
+            const available = getAvailableMoves(board);
+            if (available.length === 0) return -1;
+            if (available.length === 9) return 4;
+
+            const copy = board.slice();
+            const human = aiPlayer === 'O' ? 'X' : 'O';
+            let bestScore = -Infinity;
+            let bestMove = available[0];
+
+            for (const idx of available) {
+              copy[idx] = aiPlayer;
+              const score = minimax(copy, 0, false, -Infinity, Infinity, aiPlayer, human);
+              copy[idx] = null;
+              if (score > bestScore) {
+                bestScore = score;
+                bestMove = idx;
+              }
+            }
+            return bestMove;
+          }
+
+          return { checkWinner, isBoardFull, chooseEasyMove, chooseUnbeatableMove };
+        })();
+
+        /* ===================================================================
+           5. APPLICATION STATE, DOM RENDERER & INTERACTION HANDLERS
+           =================================================================== */
+        const state = {
+          board: Array(9).fill(null),
+          currentPlayer: 'X',
+          mode: 'pvp', // 'pvp' | 'ai-easy' | 'ai-unbeatable'
+          phase: 'playing', // 'playing' | 'thinking' | 'won' | 'draw'
+          scores: { X: 0, D: 0, O: 0 },
+          winResult: null,
+          aiTimerId: null,
+        };
+
+        const boardGrid = document.getElementById('board-grid');
+        const boardFrame = document.getElementById('board-frame');
+        const winLineSvg = document.getElementById('win-line-svg');
+        const winBar = document.getElementById('win-bar');
+        const statusPill = document.getElementById('status-pill');
+        const statusBadge = document.getElementById('status-badge');
+        const statusText = document.getElementById('status-text');
+
+        const scoreXEl = document.getElementById('score-x');
+        const scoreDEl = document.getElementById('score-d');
+        const scoreOEl = document.getElementById('score-o');
+        const labelXEl = document.getElementById('label-x');
+        const labelOEl = document.getElementById('label-o');
+        const cardX = document.getElementById('card-x');
+        const cardD = document.getElementById('card-d');
+        const cardO = document.getElementById('card-o');
+
+        const modeButtons = Array.from(document.querySelectorAll('.mode-btn'));
+        const newRoundBtn = document.getElementById('new-round-btn');
+        const resetScoresBtn = document.getElementById('reset-scores-btn');
+        const musicToggleBtn = document.getElementById('music-toggle');
+        const musicIconOn = document.getElementById('music-icon-on');
+        const musicIconOff = document.getElementById('music-icon-off');
+        const sfxToggleBtn = document.getElementById('sfx-toggle');
+        const sfxIconOn = document.getElementById('sfx-icon-on');
+        const sfxIconOff = document.getElementById('sfx-icon-off');
+
+        const cellButtons = [];
+
+        function buildBoardCells() {
+          for (let i = 0; i < 9; i++) {
+            const row = Math.floor(i / 3) + 1;
+            const col = (i % 3) + 1;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cell empty';
+            btn.dataset.cell = String(i);
+            btn.setAttribute('aria-label', `Row ${row}, Column ${col}, empty`);
+            btn.addEventListener('click', () => handleCellClick(i));
+            boardGrid.insertBefore(btn, winLineSvg);
+            cellButtons.push(btn);
+          }
+        }
+
+        function syncCellVisuals(changedIndex = -1) {
+          const isInteractive = state.phase === 'playing';
+          const winSet = state.winResult ? new Set(state.winResult.line) : null;
+
+          for (let i = 0; i < 9; i++) {
+            const btn = cellButtons[i];
+            const mark = state.board[i];
+            const row = Math.floor(i / 3) + 1;
+            const col = (i % 3) + 1;
+
+            btn.classList.toggle('empty', mark === null);
+            btn.classList.toggle('winner', Boolean(winSet && winSet.has(i)));
+            btn.classList.toggle('dimmed', Boolean(winSet && !winSet.has(i)));
+            btn.disabled = !isInteractive || mark !== null;
+
+            if (mark === null) {
+              btn.setAttribute('aria-label', `Row ${row}, Column ${col}, empty`);
+              btn.replaceChildren(createPieceSvg(state.currentPlayer, true));
+            } else {
+              btn.setAttribute('aria-label', `Row ${row}, Column ${col}, ${mark}`);
+              if (changedIndex === i || !btn.querySelector(`.piece-${mark.toLowerCase()}:not(.ghost-svg)`)) {
+                btn.replaceChildren(createPieceSvg(mark, false));
+              }
+            }
+          }
+        }
+
+        function renderWinningBar() {
+          if (!state.winResult) {
+            winLineSvg.setAttribute('hidden', '');
+            winLineSvg.replaceChildren();
+            return;
+          }
+
+          const coords = WIN_COORDS[state.winResult.lineIndex];
+          const dx = coords.x2 - coords.x1;
+          const dy = coords.y2 - coords.y1;
+          const length = Math.ceil(Math.hypot(dx, dy));
+
+          const bar = createSvgElement('line', {
+            class: 'win-bar win-bar-animate',
+            x1: coords.x1,
+            y1: coords.y1,
+            x2: coords.x2,
+            y2: coords.y2,
+            'stroke-dasharray': length,
+          });
+          bar.style.setProperty('--beam-len', String(length));
+
+          winLineSvg.replaceChildren(bar);
+          winLineSvg.removeAttribute('hidden');
+        }
+
+        function triggerWinCelebration() {
+          if (!state.winResult) return;
+          const points = state.winResult.line.map((idx) => {
+            const rect = cellButtons[idx].getBoundingClientRect();
+            return {
+              x: rect.left + rect.width / 2,
+              y: rect.top + rect.height / 2,
+            };
+          });
+          ConfettiSystem.burstFromPoints(points);
+        }
+
+        function updateScoreboard(bumpedKey = null) {
+          scoreXEl.textContent = String(state.scores.X);
+          scoreDEl.textContent = String(state.scores.D);
+          scoreOEl.textContent = String(state.scores.O);
+
+          const isAi = state.mode !== 'pvp';
+          labelXEl.textContent = isAi ? 'You (X)' : 'Player X';
+          labelOEl.textContent = isAi ? 'AI (O)' : 'Player O';
+
+          cardX.classList.toggle(
+            'active-turn',
+            state.phase === 'playing' && state.currentPlayer === 'X'
+          );
+          cardO.classList.toggle(
+            'active-turn',
+            (state.phase === 'playing' || state.phase === 'thinking') &&
+              state.currentPlayer === 'O'
+          );
+
+          if (bumpedKey) {
+            const targetCard =
+              bumpedKey === 'X' ? cardX : bumpedKey === 'O' ? cardO : cardD;
+            targetCard.classList.remove('bump');
+            void targetCard.offsetWidth;
+            targetCard.classList.add('bump');
+          }
+        }
+
+        function updateStatusUI() {
+          document.body.dataset.state = state.phase;
+          boardFrame.dataset.turn =
+            state.phase === 'won' && state.winResult
+              ? state.winResult.winner
+              : state.currentPlayer;
+
+          const isAi = state.mode !== 'pvp';
+
+          if (state.phase === 'thinking') {
+            statusPill.dataset.tone = 'o';
+            statusPill.dataset.won = 'false';
+            statusText.textContent = 'AI is thinking...';
+            statusBadge.replaceChildren(createStatusIconSvg('thinking', '#FFFFFF'));
+            return;
+          }
+
+          if (state.phase === 'won' && state.winResult) {
+            const w = state.winResult.winner;
+            statusPill.dataset.tone = w.toLowerCase();
+            statusPill.dataset.won = 'true';
+            if (isAi) {
+              statusText.textContent = w === 'X' ? 'You Win!' : 'AI Wins!';
+            } else {
+              statusText.textContent = `Player ${w} Wins!`;
+            }
+            statusBadge.replaceChildren(createStatusIconSvg(w.toLowerCase(), '#111111'));
+            return;
+          }
+
+          if (state.phase === 'draw') {
+            statusPill.dataset.tone = 'draw';
+            statusPill.dataset.won = 'false';
+            statusText.textContent = "It's a Draw!";
+            statusBadge.replaceChildren(createStatusIconSvg('draw', '#111111'));
+            return;
+          }
+
+          const p = state.currentPlayer;
+          statusPill.dataset.tone = p.toLowerCase();
+          statusPill.dataset.won = 'false';
+          if (isAi) {
+            statusText.textContent = p === 'X' ? 'Your Turn (X)' : "AI's Turn (O)";
+          } else {
+            statusText.textContent = `Player ${p}'s Turn`;
+          }
+          statusBadge.replaceChildren(createStatusIconSvg(p.toLowerCase(), '#FFFFFF'));
+        }
+
+        function clearAiTimer() {
+          if (state.aiTimerId !== null) {
+            clearTimeout(state.aiTimerId);
+            state.aiTimerId = null;
+          }
+        }
+
+        function commitMove(index) {
+          if (state.board[index] !== null) return;
+
+          const mover = state.currentPlayer;
+          state.board[index] = mover;
+          AudioEngine.playMove(mover);
+
+          const win = GameEngine.checkWinner(state.board);
+          if (win) {
+            state.phase = 'won';
+            state.winResult = win;
+            state.scores[win.winner] += 1;
+            syncCellVisuals(index);
+            renderWinningBar();
+            updateStatusUI();
+            updateScoreboard(win.winner);
+            AudioEngine.playWin();
+            triggerWinCelebration();
+            return;
+          }
+
+          if (GameEngine.isBoardFull(state.board)) {
+            state.phase = 'draw';
+            state.winResult = null;
+            state.scores.D += 1;
+            syncCellVisuals(index);
+            updateStatusUI();
+            updateScoreboard('D');
+            AudioEngine.playDraw();
+            return;
+          }
+
+          state.currentPlayer = mover === 'X' ? 'O' : 'X';
+
+          if (state.mode !== 'pvp' && state.currentPlayer === 'O') {
+            state.phase = 'thinking';
+            syncCellVisuals(index);
+            updateStatusUI();
+            updateScoreboard();
+
+            const delay = state.mode === 'ai-unbeatable' ? 400 : 320;
+            clearAiTimer();
+            state.aiTimerId = window.setTimeout(() => {
+              state.aiTimerId = null;
+              if (state.phase !== 'thinking') return;
+              const aiMove =
+                state.mode === 'ai-unbeatable'
+                  ? GameEngine.chooseUnbeatableMove(state.board, 'O')
+                  : GameEngine.chooseEasyMove(state.board, 'O');
+              state.phase = 'playing';
+              if (aiMove !== -1) {
+                commitMove(aiMove);
+              }
+            }, delay);
+          } else {
+            state.phase = 'playing';
+            syncCellVisuals(index);
+            updateStatusUI();
+            updateScoreboard();
+          }
+        }
+
+        function handleCellClick(index) {
+          if (state.phase !== 'playing') return;
+          if (state.mode !== 'pvp' && state.currentPlayer === 'O') return;
+          if (state.board[index] !== null) return;
+          commitMove(index);
+        }
+
+        function startNewRound(playSound = true) {
+          clearAiTimer();
+          ConfettiSystem.clear();
+          state.board = Array(9).fill(null);
+          state.currentPlayer = 'X';
+          state.phase = 'playing';
+          state.winResult = null;
+          if (playSound) AudioEngine.playClick();
+          renderWinningBar();
+          syncCellVisuals();
+          updateStatusUI();
+          updateScoreboard();
+        }
+
+        function resetAllScores() {
+          state.scores = { X: 0, D: 0, O: 0 };
+          startNewRound(true);
+        }
+
+        function setGameMode(nextMode) {
+          if (state.mode === nextMode) return;
+          state.mode = nextMode;
+          modeButtons.forEach((btn) => {
+            btn.setAttribute('aria-pressed', String(btn.dataset.mode === nextMode));
+          });
+          state.scores = { X: 0, D: 0, O: 0 };
+          startNewRound(true);
+        }
+
+        function toggleMusic() {
+          const nextMuted = !AudioEngine.isMusicMuted();
+          AudioEngine.setMusicMuted(nextMuted);
+          document.body.dataset.music = nextMuted ? 'off' : 'on';
+          musicToggleBtn.setAttribute('aria-pressed', String(nextMuted));
+          musicToggleBtn.setAttribute('aria-label', nextMuted ? 'Unmute music' : 'Mute music');
+          musicIconOn.toggleAttribute('hidden', nextMuted);
+          musicIconOff.toggleAttribute('hidden', !nextMuted);
+          AudioEngine.playClick();
+        }
+
+        function toggleSfx() {
+          const nextMuted = !AudioEngine.isSfxMuted();
+          AudioEngine.setSfxMuted(nextMuted);
+          document.body.dataset.sfx = nextMuted ? 'off' : 'on';
+          sfxToggleBtn.setAttribute('aria-pressed', String(nextMuted));
+          sfxToggleBtn.setAttribute(
+            'aria-label',
+            nextMuted ? 'Unmute sound effects' : 'Mute sound effects'
+          );
+          sfxIconOn.toggleAttribute('hidden', nextMuted);
+          sfxIconOff.toggleAttribute('hidden', !nextMuted);
+          if (!nextMuted) AudioEngine.playClick();
+        }
+
+        function bindEvents() {
+          // Autoplay compliance: gently start background music on first user gesture
+          let unlocked = false;
+          const handleFirstGesture = (e) => {
+            if (unlocked) return;
+            unlocked = true;
+            document.removeEventListener('pointerdown', handleFirstGesture, true);
+            document.removeEventListener('keydown', handleFirstGesture, true);
+            const target = e.target;
+            if (target && target.closest && target.closest('#music-toggle')) {
+              return;
+            }
+            AudioEngine.unlockOnGesture();
+          };
+          document.addEventListener('pointerdown', handleFirstGesture, true);
+          document.addEventListener('keydown', handleFirstGesture, true);
+
+          modeButtons.forEach((btn) => {
+            btn.addEventListener('click', () => setGameMode(btn.dataset.mode));
+          });
+
+          newRoundBtn.addEventListener('click', () => startNewRound(true));
+          resetScoresBtn.addEventListener('click', resetAllScores);
+          musicToggleBtn.addEventListener('click', toggleMusic);
+          sfxToggleBtn.addEventListener('click', toggleSfx);
+
+          window.addEventListener('keydown', (e) => {
+            if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+              return;
+            }
+            if (e.key === 'm' || e.key === 'M') {
+              toggleMusic();
+            } else if (e.key === 's' || e.key === 'S') {
+              toggleSfx();
+            } else if (e.key === 'r' || e.key === 'R') {
+              startNewRound(true);
+            }
+          });
+        }
+
+        /* ===================================================================
+           6. DYNAMIC APPLE TOUCH ICON & 1200x630 OG IMAGE GENERATOR
+           =================================================================== */
+        const BrandAssets = (() => {
+          function drawRoundedRect(ctx, x, y, w, h, r) {
+            const radius = Math.min(r, w / 2, h / 2);
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + w - radius, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+            ctx.lineTo(x + w, y + h - radius);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+            ctx.lineTo(x + radius, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+          }
+
+          function generateAppleTouchIcon() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 180;
+            canvas.height = 180;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            // Solid warm yellow tile with thick jet-black border
+            drawRoundedRect(ctx, 8, 8, 164, 164, 30);
+            ctx.fillStyle = '#FFD60A';
+            ctx.fill();
+            ctx.lineWidth = 14;
+            ctx.strokeStyle = '#111111';
+            ctx.stroke();
+
+            // 2x2 grid lines
+            ctx.lineWidth = 12;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(90, 20);
+            ctx.lineTo(90, 160);
+            ctx.moveTo(20, 90);
+            ctx.lineTo(160, 90);
+            ctx.stroke();
+
+            // Bold Cobalt Blue X in top-left quadrant
+            ctx.strokeStyle = '#0055FF';
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.moveTo(35, 35);
+            ctx.lineTo(68, 68);
+            ctx.moveTo(68, 35);
+            ctx.lineTo(35, 68);
+            ctx.stroke();
+
+            // Bold Coral Red O in bottom-right quadrant
+            ctx.strokeStyle = '#FF3B30';
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.arc(127, 127, 19, 0, Math.PI * 2);
+            ctx.stroke();
+
+            const pngUrl = canvas.toDataURL('image/png');
+            let link = document.querySelector('link[rel="apple-touch-icon"]');
+            if (!link) {
+              link = document.createElement('link');
+              link.rel = 'apple-touch-icon';
+              link.sizes = '180x180';
+              document.head.appendChild(link);
+            }
+            link.href = pngUrl;
+          }
+
+          function drawMiniX(ctx, cx, cy, halfSize, lineWidth) {
+            ctx.strokeStyle = '#0055FF';
+            ctx.lineWidth = lineWidth;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - halfSize, cy - halfSize);
+            ctx.lineTo(cx + halfSize, cy + halfSize);
+            ctx.moveTo(cx + halfSize, cy - halfSize);
+            ctx.lineTo(cx - halfSize, cy + halfSize);
+            ctx.stroke();
+          }
+
+          function drawMiniO(ctx, cx, cy, radius, lineWidth) {
+            ctx.strokeStyle = '#FF3B30';
+            ctx.lineWidth = lineWidth;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          function generateOgImageDataUrl() {
+            const W = 1200;
+            const H = 630;
+            const canvas = document.createElement('canvas');
+            canvas.width = W;
+            canvas.height = H;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return '';
+
+            // 1. Vibrant solid yellow background + crisp geometric dots
+            ctx.fillStyle = '#FFD60A';
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = '#E5BE00';
+            for (let y = 16; y < H; y += 32) {
+              for (let x = 16; x < W; x += 32) {
+                ctx.beginPath();
+                ctx.arc(x, y, 3.2, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            }
+
+            // 2. Left Side: Heavy "TIC-TAC-TOE" typography + hard-bordered pill badge
+            const leftX = 78;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.font = '800 84px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+            ctx.fillStyle = '#111111';
+            ctx.fillText('TIC-TAC-TOE', leftX, 265);
+
+            // White pill badge with 3px #111111 border & 5px 5px 0 #111111 offset shadow
+            const badgeText = 'PLAY PVP OR UNBEATABLE AI';
+            ctx.font = '800 22px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+            const textMetrics = ctx.measureText(badgeText);
+            const badgeW = Math.ceil(textMetrics.width) + 52;
+            const badgeH = 54;
+            const badgeX = leftX;
+            const badgeY = 336;
+
+            drawRoundedRect(ctx, badgeX + 5, badgeY + 5, badgeW, badgeH, 27);
+            ctx.fillStyle = '#111111';
+            ctx.fill();
+
+            drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 27);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = '#111111';
+            ctx.stroke();
+
+            ctx.fillStyle = '#111111';
+            ctx.fillText(badgeText, badgeX + 26, badgeY + badgeH / 2 + 1);
+
+            // 3. Right Side: Tilted (-4deg) miniature white Tic-Tac-Toe board
+            ctx.save();
+            ctx.translate(905, 315);
+            ctx.rotate((-4 * Math.PI) / 180);
+
+            const boardSize = 390;
+            const half = boardSize / 2;
+
+            // Hard 12px 12px 0 #111111 offset shadow
+            drawRoundedRect(ctx, -half + 12, -half + 12, boardSize, boardSize, 26);
+            ctx.fillStyle = '#111111';
+            ctx.fill();
+
+            // Pure white board with 6px solid #111111 border
+            drawRoundedRect(ctx, -half, -half, boardSize, boardSize, 26);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = '#111111';
+            ctx.stroke();
+
+            const pad = 24;
+            const inner = boardSize - pad * 2;
+            const cell = inner / 3;
+            const origin = -half + pad;
+
+            // Winning diagonal cells [0, 4, 8] highlighted in bright mint green
+            const winCells = [0, 4, 8];
+            ctx.fillStyle = '#2CEAA3';
+            for (const idx of winCells) {
+              const r = Math.floor(idx / 3);
+              const c = idx % 3;
+              drawRoundedRect(
+                ctx,
+                origin + c * cell + 6,
+                origin + r * cell + 6,
+                cell - 12,
+                cell - 12,
+                14
+              );
+              ctx.fill();
+            }
+
+            // Thick solid jet-black intersecting grid lines with rounded caps
+            ctx.strokeStyle = '#111111';
+            ctx.lineWidth = 8;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(origin + cell, origin + 8);
+            ctx.lineTo(origin + cell, origin + inner - 8);
+            ctx.moveTo(origin + cell * 2, origin + 8);
+            ctx.lineTo(origin + cell * 2, origin + inner - 8);
+            ctx.moveTo(origin + 8, origin + cell);
+            ctx.lineTo(origin + inner - 8, origin + cell);
+            ctx.moveTo(origin + 8, origin + cell * 2);
+            ctx.lineTo(origin + inner - 8, origin + cell * 2);
+            ctx.stroke();
+
+            // Mid-game pieces: Cobalt Blue X's on [0, 4, 8] and Coral Red O's on [1, 6]
+            const cellCenter = (idx) => {
+              const r = Math.floor(idx / 3);
+              const c = idx % 3;
+              return {
+                x: origin + c * cell + cell / 2,
+                y: origin + r * cell + cell / 2,
+              };
+            };
+
+            [0, 4, 8].forEach((idx) => {
+              const pt = cellCenter(idx);
+              drawMiniX(ctx, pt.x, pt.y, 26, 13);
+            });
+
+            [1, 6].forEach((idx) => {
+              const pt = cellCenter(idx);
+              drawMiniO(ctx, pt.x, pt.y, 27, 13);
+            });
+
+            // Winning line bar across [0, 4, 8]
+            const startPt = cellCenter(0);
+            const endPt = cellCenter(8);
+            ctx.strokeStyle = '#111111';
+            ctx.lineWidth = 14;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(startPt.x - 28, startPt.y - 28);
+            ctx.lineTo(endPt.x + 28, endPt.y + 28);
+            ctx.stroke();
+
+            ctx.restore();
+
+            return canvas.toDataURL('image/png');
+          }
+
+          function syncMetaAndShareLinks() {
+            const canonicalUrl = window.location.origin + window.location.pathname;
+            const ogUrlMeta = document.getElementById('meta-og-url');
+            if (ogUrlMeta) ogUrlMeta.setAttribute('content', canonicalUrl);
+
+            const ogDataUrl = generateOgImageDataUrl();
+            if (!ogDataUrl) return;
+
+            const ogImageMeta = document.getElementById('meta-og-image');
+            const twImageMeta = document.getElementById('meta-twitter-image');
+            const downloadLink = document.getElementById('download-og-link');
+            const modalDownload = document.getElementById('og-modal-download');
+            const previewImg = document.getElementById('og-preview-img');
+
+            if (ogImageMeta) ogImageMeta.setAttribute('content', ogDataUrl);
+            if (twImageMeta) twImageMeta.setAttribute('content', ogDataUrl);
+            if (downloadLink) downloadLink.href = ogDataUrl;
+            if (modalDownload) modalDownload.href = ogDataUrl;
+            if (previewImg) previewImg.src = ogDataUrl;
+          }
+
+          function init() {
+            generateAppleTouchIcon();
+            syncMetaAndShareLinks();
+
+            if (document.fonts && document.fonts.ready) {
+              document.fonts.ready.then(syncMetaAndShareLinks).catch(() => {});
+            }
+
+            const ogModal = document.getElementById('og-modal');
+            const ogCloseBtn = document.getElementById('og-modal-close');
+            if (ogModal && ogCloseBtn) {
+              ogCloseBtn.addEventListener('click', () => {
+                ogModal.setAttribute('hidden', '');
+              });
+              ogModal.addEventListener('click', (e) => {
+                if (e.target === ogModal) ogModal.setAttribute('hidden', '');
+              });
+              if (new URLSearchParams(window.location.search).get('og') === '1') {
+                ogModal.removeAttribute('hidden');
+              }
+            }
+          }
+
+          return { init };
+        })();
+
+        /* ===================================================================
+           7. INITIALIZATION
+           =================================================================== */
+        buildBoardCells();
+        bindEvents();
+        ConfettiSystem.init();
+        BrandAssets.init();
+        startNewRound(false);
+      })();
+    </script>
+  </body>
+</html>
