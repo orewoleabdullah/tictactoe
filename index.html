@@ -6,7 +6,7 @@
     <title>Tic-Tac-Toe — Bold Neo-Brutalist Edition</title>
     <meta
       name="description"
-      content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
+      content="Play Tic-Tac-Toe online with friends across devices via room code, challenge an unbeatable AI, or play local PvP in a bold neo-brutalist arcade UI."
     />
     <!-- Inline Neo-Brutalist SVG Favicon (zero external files) -->
     <link
@@ -20,7 +20,7 @@
     <meta property="og:title" content="Tic-Tac-Toe — Bold Neo-Brutalist Edition" />
     <meta
       property="og:description"
-      content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
+      content="Play Tic-Tac-Toe online with friends across devices via room code, challenge an unbeatable AI, or play local PvP in a bold neo-brutalist arcade UI."
     />
     <link id="canonical-link" rel="canonical" href="https://tictactoe-orcin-six.vercel.app/" />
     <meta id="meta-og-url" property="og:url" content="https://tictactoe-orcin-six.vercel.app/" />
@@ -31,14 +31,14 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Neo-Brutalist Tic-Tac-Toe preview card showing a tilted board with Cobalt Blue X winning line and Coral Red O pieces on vibrant yellow."
+      content="Neo-Brutalist Tic-Tac-Toe preview card showing Online Multiplayer room code YEL42, YOU (X) vs FRIEND (O) player tags, and a winning diagonal board on vibrant yellow."
     />
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Tic-Tac-Toe — Bold Neo-Brutalist Edition" />
     <meta
       name="twitter:description"
-      content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
+      content="Play Tic-Tac-Toe online with friends across devices via room code, challenge an unbeatable AI, or play local PvP in a bold neo-brutalist arcade UI."
     />
     <meta id="meta-twitter-image" name="twitter:image" content="https://tictactoe-orcin-six.vercel.app/og-image.png" />
     <script type="application/ld+json">
@@ -48,7 +48,7 @@
         "name": "Tic-Tac-Toe — Bold Neo-Brutalist Edition",
         "applicationCategory": "GameApplication",
         "operatingSystem": "All",
-        "description": "Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI.",
+        "description": "Play Tic-Tac-Toe online with friends across devices via room code, challenge an unbeatable AI, or play local PvP in a bold neo-brutalist arcade UI.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -62,6 +62,13 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@700&display=swap"
       rel="stylesheet"
     />
+    <script
+      id="peerjs-cdn"
+      src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"
+      async
+      onload="this.dataset.loadState='loaded'"
+      onerror="this.dataset.loadState='error'"
+    ></script>
     <style>
       /* =====================================================================
          1. NEO-BRUTALIST DESIGN TOKENS & RESET (NO GRADIENTS, NO BLUR)
@@ -186,11 +193,11 @@
         position: relative;
         z-index: 10;
         width: 100%;
-        max-width: 432px;
+        max-width: 484px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: clamp(12px, 1.9vh, 18px);
+        gap: clamp(11px, 1.8vh, 16px);
       }
 
       /* =====================================================================
@@ -229,14 +236,14 @@
       .mode-btn {
         flex: 1 1 auto;
         min-height: 44px;
-        padding: 8px 12px;
+        padding: 8px 10px;
         border: var(--border-3);
         border-radius: 999px;
         background: var(--surface-white);
         color: var(--ink-black);
         box-shadow: var(--shadow-sm);
         font-family: var(--font-display);
-        font-size: clamp(0.78rem, 2.5vw, 0.9rem);
+        font-size: clamp(0.76rem, 2.3vw, 0.86rem);
         font-weight: 700;
         white-space: nowrap;
         cursor: pointer;
@@ -259,6 +266,336 @@
         color: var(--surface-white);
         transform: translate(2px, 2px);
         box-shadow: 2px 2px 0px var(--ink-black);
+      }
+
+      /* =====================================================================
+         4B. COMPACT ONLINE MULTIPLAYER ROOM PANEL (NEO-BRUTALIST CARD)
+         ===================================================================== */
+      .online-panel {
+        width: 100%;
+        padding: 10px 12px;
+        border: var(--border-3);
+        border-radius: 16px;
+        background: var(--surface-white);
+        box-shadow: 6px 6px 0px var(--ink-black);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      body[data-mode='online'] .app-shell {
+        gap: 10px;
+      }
+
+      body[data-mode='online'] .board-frame {
+        width: clamp(248px, 74vw, 326px);
+        padding: clamp(11px, 2.4vw, 14px);
+      }
+
+      .online-lobby-view,
+      .online-room-view {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .online-banner {
+        padding: 8px 11px;
+        border: var(--border-3);
+        border-radius: 10px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        line-height: 1.3;
+        background: var(--hover-cream);
+        color: var(--ink-black);
+      }
+
+      .online-banner[data-tone='error'] {
+        background: var(--coral-red);
+        color: var(--surface-white);
+      }
+
+      .online-banner[data-tone='success'] {
+        background: var(--mint-green);
+        color: var(--ink-black);
+      }
+
+      .online-banner[data-tone='info'] {
+        background: var(--hover-cream);
+        color: var(--ink-black);
+      }
+
+      .online-split-row {
+        display: grid;
+        grid-template-columns: 1fr auto 1.35fr;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .online-divider-or {
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--ink-black);
+        opacity: 0.65;
+        text-transform: uppercase;
+      }
+
+      .online-join-form {
+        display: flex;
+        align-items: stretch;
+        gap: 7px;
+      }
+
+      .online-code-input {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 8px 10px;
+        border: var(--border-3);
+        border-radius: 10px;
+        background: var(--surface-offwhite);
+        color: var(--ink-black);
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-align: center;
+      }
+
+      .online-code-input::placeholder {
+        color: rgba(17, 17, 17, 0.35);
+        letter-spacing: 0.12em;
+      }
+
+      .online-code-input:focus-visible {
+        outline: 3px solid var(--cobalt-blue);
+        outline-offset: 2px;
+        background: var(--surface-white);
+      }
+
+      .mini-btn {
+        min-height: 44px;
+        padding: 8px 12px;
+        border: var(--border-3);
+        border-radius: 10px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        box-shadow: 3px 3px 0px var(--ink-black);
+        font-family: var(--font-display);
+        font-size: 0.84rem;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 85ms ease, box-shadow 85ms ease, background-color 120ms ease;
+      }
+
+      .mini-btn.host-btn {
+        width: 100%;
+        background: var(--cobalt-blue);
+        color: var(--surface-white);
+      }
+
+      .mini-btn.join-btn {
+        background: var(--mint-green);
+        color: var(--ink-black);
+      }
+
+      .mini-btn.leave-btn {
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 0.78rem;
+        background: var(--surface-white);
+      }
+
+      .mini-btn:hover:not(:disabled) {
+        transform: translate(1px, 1px);
+        box-shadow: 2px 2px 0px var(--ink-black);
+      }
+
+      .mini-btn:not(.host-btn):not(.join-btn):hover:not(:disabled) {
+        background: var(--hover-cream);
+      }
+
+      .mini-btn:active:not(:disabled) {
+        transform: translate(3px, 3px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .mini-btn:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+
+      .online-room-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .role-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 10px;
+        border: var(--border-3);
+        border-radius: 8px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: var(--surface-white);
+        background: var(--cobalt-blue);
+      }
+
+      .role-badge[data-role='O'] {
+        background: var(--coral-red);
+      }
+
+      .online-share-strip {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        padding: 8px 10px;
+        border: var(--border-3);
+        border-radius: 12px;
+        background: var(--hover-cream);
+        flex-wrap: wrap;
+      }
+
+      .room-code-box {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+
+      .room-code-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .room-code-value {
+        font-family: var(--font-mono);
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: var(--ink-black);
+      }
+
+      .online-share-actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .online-share-actions .mini-btn {
+        min-height: 36px;
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+
+      .online-room-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .online-live-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.84rem;
+        font-weight: 800;
+      }
+
+      .status-dot {
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--ink-black);
+        border-radius: 50%;
+        background: var(--bg-yellow);
+        flex-shrink: 0;
+      }
+
+      .status-dot[data-state='connected'] {
+        background: var(--mint-green);
+      }
+
+      .status-dot[data-state='error'] {
+        background: var(--coral-red);
+      }
+
+      .emote-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .emote-btn {
+        min-width: 36px;
+        min-height: 36px;
+        padding: 4px 8px;
+        border: var(--border-3);
+        border-radius: 9px;
+        background: var(--surface-white);
+        box-shadow: 2px 2px 0px var(--ink-black);
+        font-size: 1rem;
+        line-height: 1;
+        cursor: pointer;
+        transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+      }
+
+      .emote-btn:hover {
+        background: var(--hover-cream);
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0px var(--ink-black);
+      }
+
+      .emote-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .status-row {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .emote-bubble {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 8px 14px;
+        border: var(--border-3);
+        border-radius: 12px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        box-shadow: var(--shadow-sm);
+        font-size: 0.94rem;
+        font-weight: 800;
+        white-space: nowrap;
+        pointer-events: none;
+        animation: emotePop 200ms var(--ease-spring) both;
+      }
+
+      @keyframes emotePop {
+        0% {
+          transform: scale(0.84);
+        }
+        100% {
+          transform: scale(1);
+        }
       }
 
       /* =====================================================================
@@ -611,9 +948,15 @@
         background: var(--hover-cream);
       }
 
-      .action-btn:active {
+      .action-btn:active:not(:disabled) {
         transform: translate(4px, 4px);
         box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .action-btn:disabled {
+        opacity: 0.48;
+        cursor: default;
+        transform: none;
       }
 
       button:focus-visible,
@@ -724,16 +1067,28 @@
         }
       }
 
-      @media (max-width: 480px) {
+      @media (max-width: 500px) {
         body {
           padding-top: 62px;
         }
         .app-shell {
           gap: 11px;
         }
+        .mode-selector {
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 8px;
+        }
         .mode-btn {
           padding: 8px 8px;
-          font-size: 0.78rem;
+          font-size: 0.82rem;
+        }
+        .online-split-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+        .online-divider-or {
+          text-align: center;
         }
         .score-card {
           padding: 9px 6px;
@@ -837,27 +1192,99 @@
       <!-- Tactile hard-bordered mode buttons -->
       <div class="mode-selector" role="group" aria-label="Game mode">
         <button class="mode-btn" type="button" data-mode="pvp" aria-pressed="true">
-          PvP
+          PvP (Local)
         </button>
         <button class="mode-btn" type="button" data-mode="ai-easy" aria-pressed="false">
-          vs AI (Easy)
+          AI (Easy)
         </button>
         <button class="mode-btn" type="button" data-mode="ai-unbeatable" aria-pressed="false">
-          vs AI (Unbeatable)
+          AI (Unbeatable)
+        </button>
+        <button class="mode-btn" type="button" data-mode="online" aria-pressed="false">
+          Online PvP
         </button>
       </div>
 
-      <!-- Solid-filled Neo-Brutalist turn / outcome badge -->
-      <div
-        id="status-pill"
-        class="status-badge-pill"
-        data-tone="x"
-        data-won="false"
-        role="status"
-        aria-live="polite"
+      <!-- Compact Neo-Brutalist Online Room Panel -->
+      <section
+        id="online-panel"
+        class="online-panel"
+        aria-label="Online Multiplayer Lobby"
+        hidden
       >
-        <span id="status-badge" class="status-icon" aria-hidden="true"></span>
-        <span id="status-text">Player X's Turn</span>
+        <div id="online-lobby-view" class="online-lobby-view">
+          <div id="online-lobby-banner" class="online-banner" data-tone="info" hidden></div>
+          <div class="online-split-row">
+            <button id="create-room-btn" class="mini-btn host-btn" type="button">
+              Create Room (X)
+            </button>
+            <span class="online-divider-or" aria-hidden="true">or</span>
+            <form id="join-room-form" class="online-join-form" novalidate>
+              <input
+                id="join-code-input"
+                class="online-code-input"
+                type="text"
+                maxlength="5"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                placeholder="YEL42"
+                aria-label="Room code"
+              />
+              <button id="join-room-btn" class="mini-btn join-btn" type="submit">
+                Join
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div id="online-room-view" class="online-room-view" hidden>
+          <div class="online-room-top">
+            <span id="online-role-badge" class="role-badge" data-role="X">You are X (Host)</span>
+            <button id="leave-room-btn" class="mini-btn leave-btn" type="button">
+              Leave Room
+            </button>
+          </div>
+
+          <div id="online-share-strip" class="online-share-strip">
+            <div class="room-code-box">
+              <span class="room-code-label">Code</span>
+              <span id="online-room-code-display" class="room-code-value">-----</span>
+            </div>
+            <div class="online-share-actions">
+              <button id="copy-code-btn" class="mini-btn" type="button">Copy Code</button>
+              <button id="copy-link-btn" class="mini-btn" type="button">Copy Invite Link</button>
+            </div>
+          </div>
+
+          <div class="online-room-bottom">
+            <div class="online-live-status" aria-live="polite">
+              <span id="online-status-dot" class="status-dot" data-state="waiting"></span>
+              <span id="online-status-label">Waiting for opponent to join...</span>
+            </div>
+            <div id="online-emote-bar" class="emote-bar" role="group" aria-label="Quick emotes" hidden>
+              <button class="emote-btn" type="button" data-emote="👏" aria-label="Send clap emote">👏</button>
+              <button class="emote-btn" type="button" data-emote="🔥" aria-label="Send fire emote">🔥</button>
+              <button class="emote-btn" type="button" data-emote="😅" aria-label="Send sweat smile emote">😅</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solid-filled Neo-Brutalist turn / outcome badge & opponent emote -->
+      <div class="status-row">
+        <div
+          id="status-pill"
+          class="status-badge-pill"
+          data-tone="x"
+          data-won="false"
+          role="status"
+          aria-live="polite"
+        >
+          <span id="status-badge" class="status-icon" aria-hidden="true"></span>
+          <span id="status-text">Player X's Turn</span>
+        </div>
+        <div id="emote-bubble" class="emote-bubble" role="status" aria-live="polite" hidden></div>
       </div>
 
       <!-- Solid off-white 3x3 board with thick 4px border & 8px offset shadow -->
@@ -1838,22 +2265,34 @@
         })();
 
         /* ===================================================================
-           5. APPLICATION STATE, DOM RENDERER & INTERACTION HANDLERS
+           5. APPLICATION STATE, DOM RENDERER, ONLINE P2P & HANDLERS
            =================================================================== */
+        const ROOM_NAMESPACE = 'tttnb-v1-';
+        const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const QUICK_EMOTES = ['👏', '🔥', '😅'];
+
         const state = {
           board: Array(9).fill(null),
           currentPlayer: 'X',
-          mode: 'pvp', // 'pvp' | 'ai-easy' | 'ai-unbeatable'
+          mode: 'pvp', // 'pvp' | 'ai-easy' | 'ai-unbeatable' | 'online'
           phase: 'playing', // 'playing' | 'thinking' | 'won' | 'draw'
           scores: { X: 0, D: 0, O: 0 },
           winResult: null,
           aiTimerId: null,
+          roundId: 1,
+          onlineStarter: 'X',
+          online: {
+            status: 'idle', // 'idle' | 'creating' | 'waiting' | 'connecting' | 'connected' | 'invalid-code' | 'disconnected' | 'offline'
+            role: null, // 'X' (Host) | 'O' (Guest) | null
+            roomCode: '',
+            bannerText: '',
+            bannerTone: 'info',
+          },
         };
 
         const boardGrid = document.getElementById('board-grid');
         const boardFrame = document.getElementById('board-frame');
         const winLineSvg = document.getElementById('win-line-svg');
-        const winBar = document.getElementById('win-bar');
         const statusPill = document.getElementById('status-pill');
         const statusBadge = document.getElementById('status-badge');
         const statusText = document.getElementById('status-text');
@@ -1877,7 +2316,641 @@
         const sfxIconOn = document.getElementById('sfx-icon-on');
         const sfxIconOff = document.getElementById('sfx-icon-off');
 
+        // Online UI elements
+        const onlinePanel = document.getElementById('online-panel');
+        const onlineLobbyView = document.getElementById('online-lobby-view');
+        const onlineRoomView = document.getElementById('online-room-view');
+        const onlineLobbyBanner = document.getElementById('online-lobby-banner');
+        const createRoomBtn = document.getElementById('create-room-btn');
+        const joinRoomForm = document.getElementById('join-room-form');
+        const joinCodeInput = document.getElementById('join-code-input');
+        const joinRoomBtn = document.getElementById('join-room-btn');
+        const onlineRoleBadge = document.getElementById('online-role-badge');
+        const leaveRoomBtn = document.getElementById('leave-room-btn');
+        const onlineShareStrip = document.getElementById('online-share-strip');
+        const onlineRoomCodeDisplay = document.getElementById('online-room-code-display');
+        const copyCodeBtn = document.getElementById('copy-code-btn');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const onlineStatusDot = document.getElementById('online-status-dot');
+        const onlineStatusLabel = document.getElementById('online-status-label');
+        const onlineEmoteBar = document.getElementById('online-emote-bar');
+        const emoteButtons = Array.from(document.querySelectorAll('.emote-btn'));
+        const emoteBubble = document.getElementById('emote-bubble');
+
         const cellButtons = [];
+        let emoteTimerId = null;
+
+        function normalizeRoomCode(raw) {
+          return String(raw || '')
+            .toUpperCase()
+            .replace(/[^A-Z0-9]/g, '')
+            .slice(0, 5);
+        }
+
+        function isValidRoomCode(raw) {
+          return /^[A-Z0-9]{5}$/.test(normalizeRoomCode(raw));
+        }
+
+        function generateRoomCode() {
+          let code = '';
+          for (let i = 0; i < 5; i++) {
+            code += ROOM_CODE_ALPHABET[Math.floor(Math.random() * ROOM_CODE_ALPHABET.length)];
+          }
+          return code;
+        }
+
+        function toPeerId(code) {
+          return `${ROOM_NAMESPACE}${normalizeRoomCode(code)}`;
+        }
+
+        function showEmoteBubble(senderLabel, emoji) {
+          if (!QUICK_EMOTES.includes(emoji)) return;
+          if (emoteTimerId !== null) {
+            clearTimeout(emoteTimerId);
+            emoteTimerId = null;
+          }
+          emoteBubble.textContent = `${senderLabel} ${emoji}`;
+          emoteBubble.removeAttribute('hidden');
+          emoteBubble.style.animation = 'none';
+          void emoteBubble.offsetWidth;
+          emoteBubble.style.animation = '';
+          emoteTimerId = window.setTimeout(() => {
+            emoteTimerId = null;
+            emoteBubble.setAttribute('hidden', '');
+          }, 2200);
+        }
+
+        function renderOnlineUI() {
+          const isOnline = state.mode === 'online';
+          document.body.dataset.mode = state.mode;
+          onlinePanel.toggleAttribute('hidden', !isOnline);
+          if (!isOnline) {
+            emoteBubble.setAttribute('hidden', '');
+            newRoundBtn.disabled = false;
+            resetScoresBtn.disabled = false;
+            return;
+          }
+
+          const { status, role, roomCode, bannerText, bannerTone } = state.online;
+          const inRoom =
+            status === 'creating' ||
+            status === 'waiting' ||
+            status === 'connecting' ||
+            status === 'connected' ||
+            status === 'disconnected';
+
+          onlineLobbyView.toggleAttribute('hidden', inRoom);
+          onlineRoomView.toggleAttribute('hidden', !inRoom);
+          newRoundBtn.disabled = status !== 'connected';
+          resetScoresBtn.disabled = status !== 'connected';
+
+          if (!inRoom) {
+            onlineStatusLabel.textContent = '';
+            if (bannerText) {
+              onlineLobbyBanner.textContent = bannerText;
+              onlineLobbyBanner.dataset.tone = bannerTone || 'info';
+              onlineLobbyBanner.removeAttribute('hidden');
+            } else {
+              onlineLobbyBanner.setAttribute('hidden', '');
+            }
+            createRoomBtn.disabled = false;
+            joinRoomBtn.disabled = false;
+          } else {
+            const safeRole = role === 'O' ? 'O' : 'X';
+            onlineRoleBadge.dataset.role = safeRole;
+            onlineRoleBadge.textContent =
+              safeRole === 'X' ? 'You are X (Host)' : 'You are O (Guest)';
+
+            const showShare = safeRole === 'X' && Boolean(roomCode);
+            onlineShareStrip.toggleAttribute('hidden', !showShare);
+            if (showShare) {
+              onlineRoomCodeDisplay.textContent = roomCode;
+            }
+
+            let dotState = 'waiting';
+            let statusMsg = 'Waiting for opponent to join...';
+            if (status === 'creating') {
+              statusMsg = 'Creating room...';
+            } else if (status === 'waiting') {
+              statusMsg = 'Waiting for opponent to join...';
+            } else if (status === 'connecting') {
+              statusMsg = `Connecting to ${roomCode}...`;
+            } else if (status === 'connected') {
+              dotState = 'connected';
+              statusMsg = 'Connected! Game On';
+            } else if (status === 'disconnected') {
+              dotState = 'error';
+              statusMsg = 'Opponent Disconnected';
+            }
+
+            onlineStatusDot.dataset.state = dotState;
+            onlineStatusLabel.textContent = statusMsg;
+            onlineEmoteBar.toggleAttribute('hidden', status !== 'connected');
+          }
+        }
+
+        function clearRoomQueryParam() {
+          try {
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('room')) {
+              url.searchParams.delete('room');
+              window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+            }
+          } catch (_) {
+            // Ignore history errors in restricted frames
+          }
+        }
+
+        /* ===================================================================
+           5B. PEERJS / WEBRTC ONLINE MULTIPLAYER MANAGER
+           =================================================================== */
+        const OnlineManager = (() => {
+          let peer = null;
+          let conn = null;
+          let connectTimeoutId = null;
+          let hostRetries = 0;
+          let intentionalClose = false;
+
+          function clearConnectTimeout() {
+            if (connectTimeoutId !== null) {
+              clearTimeout(connectTimeoutId);
+              connectTimeoutId = null;
+            }
+          }
+
+          function ensurePeerJs() {
+            if (typeof window.Peer !== 'undefined') {
+              return Promise.resolve(window.Peer);
+            }
+            if (navigator.onLine === false) {
+              return Promise.reject(new Error('offline'));
+            }
+            let script = document.getElementById('peerjs-cdn');
+            if (script && script.dataset.loadState === 'error') {
+              const retry = document.createElement('script');
+              retry.id = 'peerjs-cdn';
+              retry.src = script.src;
+              retry.async = true;
+              retry.dataset.loadState = 'loading';
+              retry.onload = () => {
+                retry.dataset.loadState = 'loaded';
+              };
+              retry.onerror = () => {
+                retry.dataset.loadState = 'error';
+              };
+              script.replaceWith(retry);
+              script = retry;
+            }
+            if (!script || script.dataset.loadState === 'loaded') {
+              return Promise.reject(new Error('offline'));
+            }
+            return new Promise((resolve, reject) => {
+              let settled = false;
+              const timer = window.setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                reject(new Error('offline'));
+              }, 6000);
+
+              const onLoad = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                if (typeof window.Peer !== 'undefined') {
+                  resolve(window.Peer);
+                } else {
+                  reject(new Error('offline'));
+                }
+              };
+
+              const onError = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                reject(new Error('offline'));
+              };
+
+              script.addEventListener('load', onLoad, { once: true });
+              script.addEventListener('error', onError, { once: true });
+            });
+          }
+
+          function destroyPeerResources(notifyRemote = false) {
+            clearConnectTimeout();
+            intentionalClose = true;
+
+            if (conn) {
+              if (notifyRemote && conn.open) {
+                try {
+                  conn.send({ type: 'LEAVE' });
+                } catch (_) {}
+              }
+              try {
+                conn.close();
+              } catch (_) {}
+              conn = null;
+            }
+
+            if (peer) {
+              try {
+                peer.destroy();
+              } catch (_) {}
+              peer = null;
+            }
+
+            window.setTimeout(() => {
+              intentionalClose = false;
+            }, 0);
+          }
+
+          function send(payload) {
+            if (conn && conn.open) {
+              try {
+                conn.send(payload);
+                return true;
+              } catch (_) {
+                return false;
+              }
+            }
+            return false;
+          }
+
+          function resetBoardForOnlineSession(starter = 'X', roundId = 1, keepScores = false) {
+            clearAiTimer();
+            ConfettiSystem.clear();
+            state.board = Array(9).fill(null);
+            state.onlineStarter = starter;
+            state.currentPlayer = starter;
+            state.phase = 'playing';
+            state.winResult = null;
+            state.roundId = roundId;
+            if (!keepScores) {
+              state.scores = { X: 0, D: 0, O: 0 };
+            }
+            renderWinningBar();
+            syncCellVisuals();
+            updateStatusUI();
+            updateScoreboard();
+          }
+
+          function handleRemoteMessage(raw) {
+            if (!raw || typeof raw !== 'object') return;
+            if (state.mode !== 'online') return;
+
+            const senderRole = state.online.role === 'X' ? 'O' : 'X';
+
+            if (raw.type === 'WELCOME') {
+              if (state.online.role !== 'O') return;
+              state.online.status = 'connected';
+              const starter = raw.starter === 'O' ? 'O' : 'X';
+              const roundId = typeof raw.roundId === 'number' ? raw.roundId : 1;
+              if (raw.scores && typeof raw.scores === 'object') {
+                state.scores = {
+                  X: Number(raw.scores.X) || 0,
+                  D: Number(raw.scores.D) || 0,
+                  O: Number(raw.scores.O) || 0,
+                };
+              }
+              resetBoardForOnlineSession(starter, roundId, true);
+              renderOnlineUI();
+              AudioEngine.playClick();
+              return;
+            }
+
+            if (raw.type === 'MOVE') {
+              if (state.online.status !== 'connected') return;
+              const idx = raw.index;
+              const player = raw.player;
+              const msgRoundId = raw.roundId;
+              if (state.phase !== 'playing') return;
+              if (typeof idx !== 'number' || !Number.isInteger(idx) || idx < 0 || idx > 8) return;
+              if (state.board[idx] !== null) return;
+              if (player !== senderRole || player !== state.currentPlayer) return;
+              if (typeof msgRoundId === 'number' && msgRoundId !== state.roundId) return;
+
+              commitMove(idx, false);
+              return;
+            }
+
+            if (raw.type === 'NEW_ROUND') {
+              if (state.online.status !== 'connected') return;
+              const starter = raw.starter === 'O' ? 'O' : 'X';
+              const nextId = typeof raw.roundId === 'number' ? raw.roundId : state.roundId + 1;
+              if (nextId === state.roundId && state.board.every((c) => c === null)) return;
+              AudioEngine.playClick();
+              resetBoardForOnlineSession(starter, nextId, true);
+              return;
+            }
+
+            if (raw.type === 'RESET_SCORES') {
+              if (state.online.status !== 'connected') return;
+              const nextId = typeof raw.roundId === 'number' ? raw.roundId : state.roundId + 1;
+              AudioEngine.playClick();
+              resetBoardForOnlineSession('X', nextId, false);
+              return;
+            }
+
+            if (raw.type === 'EMOTE') {
+              if (state.online.status !== 'connected') return;
+              if (typeof raw.emoji === 'string' && QUICK_EMOTES.includes(raw.emoji)) {
+                showEmoteBubble('Opponent', raw.emoji);
+                AudioEngine.playClick();
+              }
+              return;
+            }
+
+            if (raw.type === 'LEAVE') {
+              if (state.online.status === 'connected' || state.online.status === 'connecting') {
+                handleOpponentDisconnected();
+              }
+            }
+          }
+
+          function handleOpponentDisconnected() {
+            clearConnectTimeout();
+            if (conn) {
+              try {
+                conn.close();
+              } catch (_) {}
+              conn = null;
+            }
+            state.online.status = 'disconnected';
+            renderOnlineUI();
+            syncCellVisuals();
+            updateStatusUI();
+            updateScoreboard();
+          }
+
+          function attachConnectionHandlers(dataConn, isHost) {
+            dataConn.on('open', () => {
+              clearConnectTimeout();
+              if (state.mode !== 'online') {
+                try {
+                  dataConn.close();
+                } catch (_) {}
+                return;
+              }
+              state.online.status = 'connected';
+              if (isHost) {
+                resetBoardForOnlineSession('X', 1, false);
+                send({
+                  type: 'WELCOME',
+                  scores: state.scores,
+                  starter: state.onlineStarter,
+                  roundId: state.roundId,
+                });
+                AudioEngine.playClick();
+              }
+              renderOnlineUI();
+              syncCellVisuals();
+              updateStatusUI();
+              updateScoreboard();
+            });
+
+            dataConn.on('data', handleRemoteMessage);
+
+            dataConn.on('close', () => {
+              if (intentionalClose) return;
+              if (state.mode !== 'online') return;
+              if (state.online.status === 'connected') {
+                handleOpponentDisconnected();
+              } else if (state.online.status === 'connecting') {
+                failGuestConnect('Invalid Room Code or room closed.');
+              }
+            });
+
+            dataConn.on('error', () => {
+              if (intentionalClose || state.mode !== 'online') return;
+              if (state.online.status === 'connecting') {
+                failGuestConnect('Invalid Room Code');
+              } else if (state.online.status === 'connected') {
+                handleOpponentDisconnected();
+              }
+            });
+          }
+
+          function failGuestConnect(message) {
+            destroyPeerResources(false);
+            state.online = {
+              status: 'invalid-code',
+              role: null,
+              roomCode: '',
+              bannerText: message || 'Invalid Room Code',
+              bannerTone: 'error',
+            };
+            renderOnlineUI();
+            syncCellVisuals();
+            updateStatusUI();
+            updateScoreboard();
+          }
+
+          async function createRoom() {
+            destroyPeerResources(false);
+            clearRoomQueryParam();
+            hostRetries = 0;
+
+            state.online = {
+              status: 'creating',
+              role: 'X',
+              roomCode: '',
+              bannerText: '',
+              bannerTone: 'info',
+            };
+            resetBoardForOnlineSession('X', 1, false);
+            renderOnlineUI();
+
+            let PeerCtor;
+            try {
+              PeerCtor = await ensurePeerJs();
+            } catch (_) {
+              state.online = {
+                status: 'offline',
+                role: null,
+                roomCode: '',
+                bannerText: 'Offline or PeerJS unavailable. Local PvP & AI still work!',
+                bannerTone: 'error',
+              };
+              renderOnlineUI();
+              updateStatusUI();
+              return;
+            }
+
+            if (state.mode !== 'online') return;
+
+            const PEER_CONFIG = {
+              debug: 0,
+              config: {
+                iceServers: [
+                  { urls: 'stun:stun.l.google.com:19302' },
+                  { urls: 'stun:stun1.l.google.com:19302' },
+                  { urls: 'stun:global.stun.twilio.com:3478' },
+                ],
+              },
+            };
+
+            const tryOpenHost = () => {
+              const code = generateRoomCode();
+              state.online.roomCode = code;
+              const p = new PeerCtor(toPeerId(code), PEER_CONFIG);
+              peer = p;
+
+              p.on('open', () => {
+                if (state.mode !== 'online' || peer !== p) return;
+                state.online.status = 'waiting';
+                renderOnlineUI();
+                updateStatusUI();
+              });
+
+              p.on('connection', (incoming) => {
+                if (state.mode !== 'online' || peer !== p) {
+                  try {
+                    incoming.close();
+                  } catch (_) {}
+                  return;
+                }
+                if (conn && conn.open) {
+                  try {
+                    incoming.close();
+                  } catch (_) {}
+                  return;
+                }
+                conn = incoming;
+                attachConnectionHandlers(incoming, true);
+              });
+
+              p.on('error', (err) => {
+                if (intentionalClose || peer !== p) return;
+                if (err && err.type === 'unavailable-id' && hostRetries < 3) {
+                  hostRetries += 1;
+                  try {
+                    p.destroy();
+                  } catch (_) {}
+                  tryOpenHost();
+                  return;
+                }
+                destroyPeerResources(false);
+                state.online = {
+                  status: 'offline',
+                  role: null,
+                  roomCode: '',
+                  bannerText: 'Unable to reach matchmaking server. Local PvP & AI work offline!',
+                  bannerTone: 'error',
+                };
+                renderOnlineUI();
+                updateStatusUI();
+              });
+            };
+
+            tryOpenHost();
+          }
+
+          async function joinRoom(rawCode) {
+            const code = normalizeRoomCode(rawCode);
+            joinCodeInput.value = code;
+
+            if (!isValidRoomCode(code)) {
+              state.online.bannerText = 'Invalid Room Code — enter a 5-character code.';
+              state.online.bannerTone = 'error';
+              state.online.status = 'invalid-code';
+              renderOnlineUI();
+              joinCodeInput.focus();
+              return;
+            }
+
+            destroyPeerResources(false);
+            state.online = {
+              status: 'connecting',
+              role: 'O',
+              roomCode: code,
+              bannerText: '',
+              bannerTone: 'info',
+            };
+            resetBoardForOnlineSession('X', 1, false);
+            renderOnlineUI();
+
+            let PeerCtor;
+            try {
+              PeerCtor = await ensurePeerJs();
+            } catch (_) {
+              state.online = {
+                status: 'offline',
+                role: null,
+                roomCode: '',
+                bannerText: 'Offline or PeerJS unavailable. Local PvP & AI still work!',
+                bannerTone: 'error',
+              };
+              renderOnlineUI();
+              updateStatusUI();
+              return;
+            }
+
+            if (state.mode !== 'online') return;
+
+            const p = new PeerCtor({
+              debug: 0,
+              config: {
+                iceServers: [
+                  { urls: 'stun:stun.l.google.com:19302' },
+                  { urls: 'stun:stun1.l.google.com:19302' },
+                  { urls: 'stun:global.stun.twilio.com:3478' },
+                ],
+              },
+            });
+            peer = p;
+
+            connectTimeoutId = window.setTimeout(() => {
+              if (state.online.status === 'connecting' && peer === p) {
+                failGuestConnect('Invalid Room Code or host timed out.');
+              }
+            }, 12000);
+
+            p.on('open', () => {
+              if (state.mode !== 'online' || peer !== p) return;
+              const outgoing = p.connect(toPeerId(code), {
+                reliable: true,
+                serialization: 'json',
+              });
+              conn = outgoing;
+              attachConnectionHandlers(outgoing, false);
+            });
+
+            p.on('error', (err) => {
+              if (intentionalClose || peer !== p) return;
+              if (err && err.type === 'peer-unavailable') {
+                failGuestConnect('Invalid Room Code');
+              } else if (state.online.status === 'connecting') {
+                failGuestConnect('Unable to connect to room.');
+              } else if (state.online.status === 'connected') {
+                handleOpponentDisconnected();
+              }
+            });
+          }
+
+          function leaveRoom(silent = false) {
+            destroyPeerResources(true);
+            clearRoomQueryParam();
+            state.online = {
+              status: 'idle',
+              role: null,
+              roomCode: '',
+              bannerText: '',
+              bannerTone: 'info',
+            };
+            if (!silent) {
+              AudioEngine.playClick();
+            }
+            resetBoardForOnlineSession('X', 1, false);
+            renderOnlineUI();
+          }
+
+          return {
+            createRoom,
+            joinRoom,
+            leaveRoom,
+            send,
+            resetBoardForOnlineSession,
+          };
+        })();
 
         function buildBoardCells() {
           for (let i = 0; i < 9; i++) {
@@ -1895,7 +2968,15 @@
         }
 
         function syncCellVisuals(changedIndex = -1) {
-          const isInteractive = state.phase === 'playing';
+          const isOnline = state.mode === 'online';
+          const canActOnline =
+            isOnline &&
+            state.online.status === 'connected' &&
+            state.online.role === state.currentPlayer;
+          const isInteractive =
+            state.phase === 'playing' &&
+            (!isOnline ? state.mode === 'pvp' || state.currentPlayer === 'X' : canActOnline);
+
           const winSet = state.winResult ? new Set(state.winResult.line) : null;
 
           for (let i = 0; i < 9; i++) {
@@ -1964,17 +3045,33 @@
           scoreDEl.textContent = String(state.scores.D);
           scoreOEl.textContent = String(state.scores.O);
 
-          const isAi = state.mode !== 'pvp';
-          labelXEl.textContent = isAi ? 'You (X)' : 'Player X';
-          labelOEl.textContent = isAi ? 'AI (O)' : 'Player O';
+          if (state.mode === 'online') {
+            const role = state.online.role;
+            if (role === 'X') {
+              labelXEl.textContent = 'You (X)';
+              labelOEl.textContent = 'Opponent (O)';
+            } else if (role === 'O') {
+              labelXEl.textContent = 'Opponent (X)';
+              labelOEl.textContent = 'You (O)';
+            } else {
+              labelXEl.textContent = 'Host (X)';
+              labelOEl.textContent = 'Guest (O)';
+            }
+          } else {
+            const isAi = state.mode !== 'pvp';
+            labelXEl.textContent = isAi ? 'You (X)' : 'Player X';
+            labelOEl.textContent = isAi ? 'AI (O)' : 'Player O';
+          }
 
+          const onlineActive = state.mode !== 'online' || state.online.status === 'connected';
           cardX.classList.toggle(
             'active-turn',
-            state.phase === 'playing' && state.currentPlayer === 'X'
+            onlineActive && state.phase === 'playing' && state.currentPlayer === 'X'
           );
           cardO.classList.toggle(
             'active-turn',
-            (state.phase === 'playing' || state.phase === 'thinking') &&
+            onlineActive &&
+              (state.phase === 'playing' || state.phase === 'thinking') &&
               state.currentPlayer === 'O'
           );
 
@@ -1994,7 +3091,28 @@
               ? state.winResult.winner
               : state.currentPlayer;
 
-          const isAi = state.mode !== 'pvp';
+          if (state.mode === 'online' && state.online.status !== 'connected') {
+            const st = state.online.status;
+            statusPill.dataset.won = 'false';
+            if (st === 'connecting' || st === 'creating' || st === 'waiting') {
+              statusPill.dataset.tone = state.online.role === 'O' ? 'o' : 'x';
+              statusText.textContent =
+                st === 'connecting' ? 'Connecting...' : 'Waiting for Opponent...';
+              statusBadge.replaceChildren(createStatusIconSvg('thinking', '#FFFFFF'));
+            } else if (st === 'disconnected') {
+              statusPill.dataset.tone = 'draw';
+              statusText.textContent = 'Opponent Disconnected';
+              statusBadge.replaceChildren(createStatusIconSvg('draw', '#111111'));
+            } else {
+              statusPill.dataset.tone = 'draw';
+              statusText.textContent = 'Online PvP Lobby';
+              statusBadge.replaceChildren(createStatusIconSvg('draw', '#111111'));
+            }
+            return;
+          }
+
+          const isAi = state.mode === 'ai-easy' || state.mode === 'ai-unbeatable';
+          const isOnline = state.mode === 'online';
 
           if (state.phase === 'thinking') {
             statusPill.dataset.tone = 'o';
@@ -2008,7 +3126,9 @@
             const w = state.winResult.winner;
             statusPill.dataset.tone = w.toLowerCase();
             statusPill.dataset.won = 'true';
-            if (isAi) {
+            if (isOnline) {
+              statusText.textContent = w === state.online.role ? 'You Win!' : 'Opponent Wins!';
+            } else if (isAi) {
               statusText.textContent = w === 'X' ? 'You Win!' : 'AI Wins!';
             } else {
               statusText.textContent = `Player ${w} Wins!`;
@@ -2028,12 +3148,21 @@
           const p = state.currentPlayer;
           statusPill.dataset.tone = p.toLowerCase();
           statusPill.dataset.won = 'false';
-          if (isAi) {
+          if (isOnline) {
+            if (p === state.online.role) {
+              statusText.textContent = `Your Turn (${p})`;
+              statusBadge.replaceChildren(createStatusIconSvg(p.toLowerCase(), '#FFFFFF'));
+            } else {
+              statusText.textContent = "Opponent's Turn...";
+              statusBadge.replaceChildren(createStatusIconSvg(p.toLowerCase(), '#FFFFFF'));
+            }
+          } else if (isAi) {
             statusText.textContent = p === 'X' ? 'Your Turn (X)' : "AI's Turn (O)";
+            statusBadge.replaceChildren(createStatusIconSvg(p.toLowerCase(), '#FFFFFF'));
           } else {
             statusText.textContent = `Player ${p}'s Turn`;
+            statusBadge.replaceChildren(createStatusIconSvg(p.toLowerCase(), '#FFFFFF'));
           }
-          statusBadge.replaceChildren(createStatusIconSvg(p.toLowerCase(), '#FFFFFF'));
         }
 
         function clearAiTimer() {
@@ -2043,12 +3172,21 @@
           }
         }
 
-        function commitMove(index) {
+        function commitMove(index, emitOnline = true) {
           if (state.board[index] !== null) return;
 
           const mover = state.currentPlayer;
           state.board[index] = mover;
           AudioEngine.playMove(mover);
+
+          if (state.mode === 'online' && emitOnline) {
+            OnlineManager.send({
+              type: 'MOVE',
+              index,
+              player: mover,
+              roundId: state.roundId,
+            });
+          }
 
           const win = GameEngine.checkWinner(state.board);
           if (win) {
@@ -2077,7 +3215,7 @@
 
           state.currentPlayer = mover === 'X' ? 'O' : 'X';
 
-          if (state.mode !== 'pvp' && state.currentPlayer === 'O') {
+          if ((state.mode === 'ai-easy' || state.mode === 'ai-unbeatable') && state.currentPlayer === 'O') {
             state.phase = 'thinking';
             syncCellVisuals(index);
             updateStatusUI();
@@ -2094,7 +3232,7 @@
                   : GameEngine.chooseEasyMove(state.board, 'O');
               state.phase = 'playing';
               if (aiMove !== -1) {
-                commitMove(aiMove);
+                commitMove(aiMove, false);
               }
             }, delay);
           } else {
@@ -2107,12 +3245,32 @@
 
         function handleCellClick(index) {
           if (state.phase !== 'playing') return;
-          if (state.mode !== 'pvp' && state.currentPlayer === 'O') return;
           if (state.board[index] !== null) return;
-          commitMove(index);
+          if (state.mode === 'online') {
+            if (state.online.status !== 'connected') return;
+            if (state.currentPlayer !== state.online.role) return;
+            commitMove(index, true);
+            return;
+          }
+          if (state.mode !== 'pvp' && state.currentPlayer === 'O') return;
+          commitMove(index, false);
         }
 
         function startNewRound(playSound = true) {
+          if (state.mode === 'online') {
+            if (state.online.status !== 'connected') return;
+            const nextStarter = state.onlineStarter === 'X' ? 'O' : 'X';
+            const nextRoundId = state.roundId + 1;
+            if (playSound) AudioEngine.playClick();
+            OnlineManager.send({
+              type: 'NEW_ROUND',
+              starter: nextStarter,
+              roundId: nextRoundId,
+            });
+            OnlineManager.resetBoardForOnlineSession(nextStarter, nextRoundId, true);
+            return;
+          }
+
           clearAiTimer();
           ConfettiSystem.clear();
           state.board = Array(9).fill(null);
@@ -2127,18 +3285,50 @@
         }
 
         function resetAllScores() {
+          if (state.mode === 'online') {
+            if (state.online.status !== 'connected') return;
+            const nextRoundId = state.roundId + 1;
+            AudioEngine.playClick();
+            OnlineManager.send({
+              type: 'RESET_SCORES',
+              starter: 'X',
+              roundId: nextRoundId,
+            });
+            OnlineManager.resetBoardForOnlineSession('X', nextRoundId, false);
+            return;
+          }
+
           state.scores = { X: 0, D: 0, O: 0 };
           startNewRound(true);
         }
 
-        function setGameMode(nextMode) {
+        function setGameMode(nextMode, playSound = true) {
           if (state.mode === nextMode) return;
+          if (state.mode === 'online' && nextMode !== 'online') {
+            OnlineManager.leaveRoom(true);
+          }
           state.mode = nextMode;
           modeButtons.forEach((btn) => {
             btn.setAttribute('aria-pressed', String(btn.dataset.mode === nextMode));
           });
           state.scores = { X: 0, D: 0, O: 0 };
-          startNewRound(true);
+          if (nextMode === 'online') {
+            clearAiTimer();
+            ConfettiSystem.clear();
+            state.board = Array(9).fill(null);
+            state.currentPlayer = 'X';
+            state.phase = 'playing';
+            state.winResult = null;
+            if (playSound) AudioEngine.playClick();
+            renderOnlineUI();
+            renderWinningBar();
+            syncCellVisuals();
+            updateStatusUI();
+            updateScoreboard();
+          } else {
+            renderOnlineUI();
+            startNewRound(playSound);
+          }
         }
 
         function toggleMusic() {
@@ -2166,6 +3356,32 @@
           if (!nextMuted) AudioEngine.playClick();
         }
 
+        async function copyWithFeedback(buttonEl, textToCopy, defaultLabel) {
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(textToCopy);
+            } else {
+              const ta = document.createElement('textarea');
+              ta.value = textToCopy;
+              ta.style.position = 'fixed';
+              ta.style.opacity = '0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            buttonEl.textContent = 'Copied!';
+            window.setTimeout(() => {
+              buttonEl.textContent = defaultLabel;
+            }, 1400);
+          } catch (_) {
+            buttonEl.textContent = 'Copy Failed';
+            window.setTimeout(() => {
+              buttonEl.textContent = defaultLabel;
+            }, 1400);
+          }
+        }
+
         function bindEvents() {
           // Autoplay compliance: gently start background music on first user gesture
           let unlocked = false;
@@ -2191,6 +3407,58 @@
           resetScoresBtn.addEventListener('click', resetAllScores);
           musicToggleBtn.addEventListener('click', toggleMusic);
           sfxToggleBtn.addEventListener('click', toggleSfx);
+
+          // Online room events
+          createRoomBtn.addEventListener('click', () => {
+            AudioEngine.playClick();
+            OnlineManager.createRoom();
+          });
+
+          joinCodeInput.addEventListener('input', () => {
+            joinCodeInput.value = normalizeRoomCode(joinCodeInput.value);
+          });
+
+          joinRoomForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            AudioEngine.playClick();
+            OnlineManager.joinRoom(joinCodeInput.value);
+          });
+
+          leaveRoomBtn.addEventListener('click', () => {
+            OnlineManager.leaveRoom(false);
+          });
+
+          copyCodeBtn.addEventListener('click', () => {
+            AudioEngine.playClick();
+            copyWithFeedback(copyCodeBtn, state.online.roomCode, 'Copy Code');
+          });
+
+          copyLinkBtn.addEventListener('click', () => {
+            AudioEngine.playClick();
+            const inviteUrl = `${window.location.origin}${window.location.pathname}?room=${state.online.roomCode}`;
+            copyWithFeedback(copyLinkBtn, inviteUrl, 'Copy Invite Link');
+          });
+
+          emoteButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              if (state.mode !== 'online' || state.online.status !== 'connected') return;
+              const emoji = btn.dataset.emote;
+              if (!QUICK_EMOTES.includes(emoji)) return;
+              AudioEngine.playClick();
+              showEmoteBubble('You', emoji);
+              OnlineManager.send({
+                type: 'EMOTE',
+                emoji,
+                from: state.online.role,
+              });
+            });
+          });
+
+          window.addEventListener('pagehide', () => {
+            if (state.mode === 'online') {
+              OnlineManager.send({ type: 'LEAVE' });
+            }
+          });
 
           window.addEventListener('keydown', (e) => {
             if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
@@ -2299,6 +3567,19 @@
             ctx.stroke();
           }
 
+          function drawNeoPill(ctx, x, y, w, h, radius, fill, shadowOffset = 5, borderWidth = 3) {
+            drawRoundedRect(ctx, x + shadowOffset, y + shadowOffset, w, h, radius);
+            ctx.fillStyle = '#111111';
+            ctx.fill();
+
+            drawRoundedRect(ctx, x, y, w, h, radius);
+            ctx.fillStyle = fill;
+            ctx.fill();
+            ctx.lineWidth = borderWidth;
+            ctx.strokeStyle = '#111111';
+            ctx.stroke();
+          }
+
           function generateOgImageDataUrl() {
             const W = 1200;
             const H = 630;
@@ -2321,44 +3602,80 @@
               }
             }
 
-            // 2. Left Side: Heavy "TIC-TAC-TOE" typography + hard-bordered pill badge
-            const leftX = 78;
+            // 2. Left Side: Heavy "TIC-TAC-TOE" headline + feature badge + live room code pill
+            const leftX = 72;
             ctx.textAlign = 'left';
             ctx.textBaseline = 'middle';
             ctx.font = '800 84px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
             ctx.fillStyle = '#111111';
-            ctx.fillText('TIC-TAC-TOE', leftX, 265);
+            ctx.fillText('TIC-TAC-TOE', leftX, 218);
 
-            // White pill badge with 3px #111111 border & 5px 5px 0 #111111 offset shadow
-            const badgeText = 'PLAY PVP OR UNBEATABLE AI';
-            ctx.font = '800 22px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
-            const textMetrics = ctx.measureText(badgeText);
-            const badgeW = Math.ceil(textMetrics.width) + 52;
-            const badgeH = 54;
+            // Primary white pill badge: ONLINE MULTIPLAYER • PVP • UNBEATABLE AI
+            const badgeText = 'ONLINE MULTIPLAYER • PVP • UNBEATABLE AI';
+            ctx.font = '800 18px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+            const badgeMetrics = ctx.measureText(badgeText);
+            const badgeW = Math.ceil(badgeMetrics.width) + 44;
+            const badgeH = 52;
             const badgeX = leftX;
-            const badgeY = 336;
+            const badgeY = 286;
 
-            drawRoundedRect(ctx, badgeX + 5, badgeY + 5, badgeW, badgeH, 27);
+            drawNeoPill(ctx, badgeX, badgeY, badgeW, badgeH, 26, '#FFFFFF', 5, 3);
             ctx.fillStyle = '#111111';
-            ctx.fill();
+            ctx.fillText(badgeText, badgeX + 22, badgeY + badgeH / 2 + 1);
 
-            drawRoundedRect(ctx, badgeX, badgeY, badgeW, badgeH, 27);
-            ctx.fillStyle = '#FFFFFF';
+            // Compact Neo-Brutalist "Live Room Code" preview pill
+            const onlineText = 'ONLINE';
+            const roomText = 'ROOM: YEL42';
+            ctx.font = '800 17px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+            const onlineW = Math.ceil(ctx.measureText(onlineText).width);
+            ctx.font = '700 20px "JetBrains Mono", ui-monospace, monospace';
+            const roomW = Math.ceil(ctx.measureText(roomText).width);
+
+            const roomPillX = leftX;
+            const roomPillY = 362;
+            const roomPillH = 54;
+            const dotAreaW = 20 + 18 + onlineW + 18;
+            const roomPillW = dotAreaW + 16 + roomW + 24;
+
+            drawNeoPill(ctx, roomPillX, roomPillY, roomPillW, roomPillH, 27, '#FFFFFF', 5, 3);
+
+            // Mint-green ONLINE status dot
+            const dotX = roomPillX + 26;
+            const dotY = roomPillY + roomPillH / 2;
+            ctx.beginPath();
+            ctx.arc(dotX, dotY, 7, 0, Math.PI * 2);
+            ctx.fillStyle = '#2CEAA3';
             ctx.fill();
-            ctx.lineWidth = 3;
+            ctx.lineWidth = 2.5;
             ctx.strokeStyle = '#111111';
             ctx.stroke();
 
+            ctx.font = '800 17px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
             ctx.fillStyle = '#111111';
-            ctx.fillText(badgeText, badgeX + 26, badgeY + badgeH / 2 + 1);
+            ctx.fillText(onlineText, dotX + 16, dotY + 1);
+
+            // Crisp vertical divider between ONLINE status and ROOM: YEL42
+            const divX = roomPillX + dotAreaW;
+            ctx.beginPath();
+            ctx.moveTo(divX, roomPillY + 13);
+            ctx.lineTo(divX, roomPillY + roomPillH - 13);
+            ctx.lineWidth = 2.5;
+            ctx.strokeStyle = '#111111';
+            ctx.stroke();
+
+            ctx.font = '700 20px "JetBrains Mono", ui-monospace, monospace';
+            ctx.fillStyle = '#111111';
+            ctx.fillText(roomText, divX + 16, dotY + 1);
 
             // 3. Right Side: Tilted (-4deg) miniature white Tic-Tac-Toe board
-            ctx.save();
-            ctx.translate(905, 315);
-            ctx.rotate((-4 * Math.PI) / 180);
-
-            const boardSize = 390;
+            const boardCx = 924;
+            const boardCy = 315;
+            const boardSize = 382;
             const half = boardSize / 2;
+
+            ctx.save();
+            ctx.translate(boardCx, boardCy);
+            ctx.rotate((-4 * Math.PI) / 180);
 
             // Hard 12px 12px 0 #111111 offset shadow
             drawRoundedRect(ctx, -half + 12, -half + 12, boardSize, boardSize, 26);
@@ -2422,12 +3739,12 @@
 
             [0, 4, 8].forEach((idx) => {
               const pt = cellCenter(idx);
-              drawMiniX(ctx, pt.x, pt.y, 26, 13);
+              drawMiniX(ctx, pt.x, pt.y, 25, 13);
             });
 
             [1, 6].forEach((idx) => {
               const pt = cellCenter(idx);
-              drawMiniO(ctx, pt.x, pt.y, 27, 13);
+              drawMiniO(ctx, pt.x, pt.y, 26, 13);
             });
 
             // Winning line bar across [0, 4, 8]
@@ -2437,20 +3754,49 @@
             ctx.lineWidth = 14;
             ctx.lineCap = 'round';
             ctx.beginPath();
-            ctx.moveTo(startPt.x - 28, startPt.y - 28);
-            ctx.lineTo(endPt.x + 28, endPt.y + 28);
+            ctx.moveTo(startPt.x - 27, startPt.y - 27);
+            ctx.lineTo(endPt.x + 27, endPt.y + 27);
             ctx.stroke();
 
             ctx.restore();
+
+            // 4. Floating Neo-Brutalist Player Tags overlapping top-left & bottom-right corners
+            ctx.font = '800 18px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            const youText = 'YOU (X)';
+            const youW = Math.ceil(ctx.measureText(youText).width) + 34;
+            const tagH = 44;
+            const youX = 684;
+            const youY = 98;
+            drawNeoPill(ctx, youX, youY, youW, tagH, 12, '#0055FF', 4, 3);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(youText, youX + youW / 2, youY + tagH / 2 + 1);
+
+            const friendText = 'FRIEND (O)';
+            const friendW = Math.ceil(ctx.measureText(friendText).width) + 34;
+            const friendX = 1002;
+            const friendY = 486;
+            drawNeoPill(ctx, friendX, friendY, friendW, tagH, 12, '#FF3B30', 4, 3);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillText(friendText, friendX + friendW / 2, friendY + tagH / 2 + 1);
 
             return canvas.toDataURL('image/png');
           }
 
           function syncMetaAndShareLinks() {
-            if (window.location.protocol !== 'file:') return;
-
             const ogDataUrl = generateOgImageDataUrl();
             if (!ogDataUrl) return;
+
+            if (window.location.protocol === 'file:') {
+              const ogMeta = document.getElementById('meta-og-image');
+              const ogSecureMeta = document.getElementById('meta-og-image-secure');
+              const twitterMeta = document.getElementById('meta-twitter-image');
+              if (ogMeta) ogMeta.content = ogDataUrl;
+              if (ogSecureMeta) ogSecureMeta.content = ogDataUrl;
+              if (twitterMeta) twitterMeta.content = ogDataUrl;
+            }
 
             const downloadLink = document.getElementById('download-og-link');
             const modalDownload = document.getElementById('og-modal-download');
@@ -2488,13 +3834,21 @@
         })();
 
         /* ===================================================================
-           7. INITIALIZATION
+           7. INITIALIZATION & ?room=CODE AUTO-JOIN
            =================================================================== */
         buildBoardCells();
         bindEvents();
         ConfettiSystem.init();
         BrandAssets.init();
         startNewRound(false);
+
+        const initialRoomParam = new URLSearchParams(window.location.search).get('room');
+        if (initialRoomParam) {
+          const cleanRoom = normalizeRoomCode(initialRoomParam);
+          setGameMode('online', false);
+          joinCodeInput.value = cleanRoom;
+          OnlineManager.joinRoom(cleanRoom);
+        }
       })();
     </script>
   </body>

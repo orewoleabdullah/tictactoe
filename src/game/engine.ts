@@ -1,11 +1,90 @@
 export type Player = 'X' | 'O';
 export type Cell = Player | null;
 export type Board = Cell[];
-export type GameMode = 'pvp' | 'ai-easy' | 'ai-unbeatable';
+export type GameMode = 'pvp' | 'ai-easy' | 'ai-unbeatable' | 'online';
+export type OnlineConnectionStatus =
+  | 'idle'
+  | 'creating'
+  | 'waiting'
+  | 'connecting'
+  | 'connected'
+  | 'invalid-code'
+  | 'disconnected'
+  | 'offline';
 
 export interface WinResult {
   winner: Player;
   line: [number, number, number];
+}
+
+export const ROOM_NAMESPACE = 'tttnb-v1-';
+export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+export const QUICK_EMOTES = ['👏', '🔥', '😅'] as const;
+
+export function normalizeRoomCode(raw: string): string {
+  return String(raw || '')
+    .toUpperCase()
+    .replace(/[^A-Z0-9]/g, '')
+    .slice(0, 5);
+}
+
+export function isValidRoomCode(raw: string): boolean {
+  return /^[A-Z0-9]{5}$/.test(normalizeRoomCode(raw));
+}
+
+export function generateRoomCode(rng: () => number = Math.random): string {
+  let code = '';
+  for (let i = 0; i < 5; i++) {
+    const idx = Math.floor(rng() * ROOM_CODE_ALPHABET.length);
+    code += ROOM_CODE_ALPHABET[idx];
+  }
+  return code;
+}
+
+export function toPeerId(rawCode: string): string {
+  return `${ROOM_NAMESPACE}${normalizeRoomCode(rawCode)}`;
+}
+
+export function canLocalPlayOnline(params: {
+  mode: GameMode;
+  connStatus: OnlineConnectionStatus;
+  phase: string;
+  localRole: Player | null;
+  currentPlayer: Player;
+  board: ReadonlyArray<Cell>;
+  index: number;
+}): boolean {
+  if (params.mode !== 'online') return false;
+  if (params.connStatus !== 'connected') return false;
+  if (params.phase !== 'playing') return false;
+  if (!params.localRole || params.localRole !== params.currentPlayer) return false;
+  if (params.index < 0 || params.index > 8) return false;
+  return params.board[params.index] === null;
+}
+
+export function validateRemoteMove(params: {
+  phase: string;
+  currentPlayer: Player;
+  senderRole: Player;
+  board: ReadonlyArray<Cell>;
+  index: unknown;
+  player: unknown;
+  roundId: number;
+  msgRoundId?: unknown;
+}): boolean {
+  if (params.phase !== 'playing') return false;
+  if (typeof params.index !== 'number' || !Number.isInteger(params.index)) return false;
+  if (params.index < 0 || params.index > 8) return false;
+  if (params.board[params.index] !== null) return false;
+  if (params.player !== 'X' && params.player !== 'O') return false;
+  if (params.player !== params.senderRole) return false;
+  if (params.player !== params.currentPlayer) return false;
+  if (typeof params.msgRoundId === 'number' && params.msgRoundId !== params.roundId) return false;
+  return true;
+}
+
+export function nextStarter(currentStarter: Player): Player {
+  return currentStarter === 'X' ? 'O' : 'X';
 }
 
 export const WIN_LINES: ReadonlyArray<[number, number, number]> = [
