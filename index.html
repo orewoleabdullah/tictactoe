@@ -22,8 +22,10 @@
       property="og:description"
       content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
     />
-    <meta id="meta-og-url" property="og:url" content="" />
-    <meta id="meta-og-image" property="og:image" content="/og-image.png" />
+    <meta id="meta-og-url" property="og:url" content="__OG_BASE_URL__/" />
+    <meta id="meta-og-image" property="og:image" content="__OG_BASE_URL__/og-image.png" />
+    <meta property="og:image:secure_url" content="__OG_BASE_URL__/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
@@ -37,7 +39,7 @@
       name="twitter:description"
       content="Play classic Tic-Tac-Toe in bold Neo-Brutalist style. Challenge friends locally or test your strategy against Easy and Unbeatable Minimax AI."
     />
-    <meta id="meta-twitter-image" name="twitter:image" content="/og-image.png" />
+    <meta id="meta-twitter-image" name="twitter:image" content="__OG_BASE_URL__/og-image.png" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -2450,15 +2452,10 @@
             const ogDataUrl = generateOgImageDataUrl();
             if (!ogDataUrl) return;
 
-            const ogImageMeta = document.getElementById('meta-og-image');
-            const twImageMeta = document.getElementById('meta-twitter-image');
-            const absoluteOgImageUrl = window.location.origin + '/og-image.png';
             const downloadLink = document.getElementById('download-og-link');
             const modalDownload = document.getElementById('og-modal-download');
             const previewImg = document.getElementById('og-preview-img');
 
-            if (ogImageMeta) ogImageMeta.setAttribute('content', absoluteOgImageUrl);
-            if (twImageMeta) twImageMeta.setAttribute('content', absoluteOgImageUrl);
             if (downloadLink) downloadLink.href = ogDataUrl;
             if (modalDownload) modalDownload.href = ogDataUrl;
             if (previewImg) previewImg.src = ogDataUrl;
