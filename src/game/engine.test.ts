@@ -2,15 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   Board,
+  SessionActivityItem,
   canLocalPlayOnline,
   checkWinner,
   chooseEasyAiMove,
   chooseUnbeatableAiMove,
   generateRoomCode,
+  getRecentScreenshotActivity,
   isBoardFull,
   isValidRoomCode,
   nextStarter,
   normalizeRoomCode,
+  sanitizeChatText,
   toPeerId,
   validateRemoteMove,
 } from './engine';
@@ -178,4 +181,25 @@ test('online turn locking and remote move validation enforce strict turn order a
   );
   assert.equal(nextStarter('X'), 'O');
   assert.equal(nextStarter('O'), 'X');
+});
+
+test('chat sanitization and screenshot activity slicing enforce limits and chronological order', () => {
+  assert.equal(sanitizeChatText('   <script>hi</script>\n\t  '), '<script>hi</script>');
+  assert.equal(sanitizeChatText('   \n\t   '), '');
+  assert.equal(sanitizeChatText('a'.repeat(200)).length, 140);
+  assert.equal(sanitizeChatText(null), '');
+
+  const feed: SessionActivityItem[] = [
+    { kind: 'chat', sender: 'X', text: '1', timestamp: 1 },
+    { kind: 'emote', sender: 'O', emoji: '👏', timestamp: 2 },
+    { kind: 'chat', sender: 'O', text: '3', timestamp: 3 },
+    { kind: 'emote', sender: 'X', emoji: '🔥', timestamp: 4 },
+    { kind: 'chat', sender: 'X', text: '5', timestamp: 5 },
+    { kind: 'chat', sender: 'O', text: '6', timestamp: 6 },
+    { kind: 'emote', sender: 'X', emoji: '😅', timestamp: 7 },
+  ];
+  const recent = getRecentScreenshotActivity(feed, 5);
+  assert.equal(recent.length, 5);
+  assert.equal(recent[0].timestamp, 3);
+  assert.equal(recent[4].timestamp, 7);
 });

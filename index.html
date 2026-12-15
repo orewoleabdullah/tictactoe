@@ -602,6 +602,412 @@
         box-shadow: 0px 0px 0px var(--ink-black);
       }
 
+      .online-comms-group {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .chat-toggle-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .chat-toggle-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 36px;
+        padding: 5px 11px;
+        border: var(--border-3);
+        border-radius: 9px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        box-shadow: 4px 4px 0px var(--ink-black);
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+      }
+
+      .chat-toggle-btn:hover {
+        background: var(--hover-cream);
+        transform: translate(1px, 1px);
+        box-shadow: 3px 3px 0px var(--ink-black);
+      }
+
+      .chat-toggle-btn:active {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0px var(--ink-black);
+      }
+
+      .chat-toggle-btn[aria-expanded='true'] {
+        background: var(--ink-black);
+        color: var(--surface-white);
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0px var(--ink-black);
+      }
+
+      .chat-unread-badge {
+        position: absolute;
+        top: -9px;
+        right: -8px;
+        min-width: 20px;
+        height: 20px;
+        padding: 0 5px;
+        border: 2px solid var(--ink-black);
+        border-radius: 999px;
+        background: var(--coral-red);
+        color: var(--surface-white);
+        box-shadow: 2px 2px 0px var(--ink-black);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        line-height: 16px;
+        text-align: center;
+        pointer-events: none;
+      }
+
+      .chat-typing-pill {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 26px;
+        padding: 0 8px;
+        border: 2px solid var(--ink-black);
+        border-radius: 999px;
+        background: var(--hover-cream);
+        box-shadow: 2px 2px 0px var(--ink-black);
+        pointer-events: none;
+      }
+
+      .typing-dots {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      }
+
+      .typing-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--ink-black);
+        animation: typingBounce 0.9s infinite ease-in-out;
+      }
+
+      .typing-dot:nth-child(2) {
+        animation-delay: 140ms;
+      }
+
+      .typing-dot:nth-child(3) {
+        animation-delay: 280ms;
+      }
+
+      @keyframes typingBounce {
+        0%,
+        60%,
+        100% {
+          transform: translateY(0);
+          opacity: 0.45;
+        }
+        30% {
+          transform: translateY(-3px);
+          opacity: 1;
+        }
+      }
+
+      .chat-drawer {
+        width: 100%;
+        max-height: 240px;
+        padding: 9px 11px;
+        border: var(--border-3);
+        border-radius: 16px;
+        background: var(--surface-white);
+        box-shadow: 6px 6px 0px var(--ink-black);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        animation: emotePop 160ms var(--ease-snap) both;
+      }
+
+      .chat-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .chat-drawer-title {
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--ink-black);
+      }
+
+      .chat-close-btn {
+        width: 28px;
+        height: 28px;
+        border: 2px solid var(--ink-black);
+        border-radius: 8px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        box-shadow: 2px 2px 0px var(--ink-black);
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 800;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+      }
+
+      .chat-close-btn:hover {
+        background: var(--hover-cream);
+      }
+
+      .chat-close-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .chat-messages {
+        flex: 1 1 auto;
+        min-height: 54px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 4px 4px 4px 1px;
+        overscroll-behavior: contain;
+      }
+
+      .chat-empty {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: rgba(17, 17, 17, 0.58);
+        text-align: center;
+        padding: 10px 4px;
+      }
+
+      .chat-msg {
+        max-width: 85%;
+        padding: 6px 10px;
+        border: 2px solid var(--ink-black);
+        border-radius: 12px;
+        box-shadow: 3px 3px 0px var(--ink-black);
+        font-size: 0.82rem;
+        font-weight: 700;
+        line-height: 1.3;
+        word-break: break-word;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+      }
+
+      .chat-msg.mine {
+        align-self: flex-end;
+        color: var(--surface-white);
+      }
+
+      .chat-msg.mine[data-sender='X'] {
+        background: var(--cobalt-blue);
+      }
+
+      .chat-msg.mine[data-sender='O'] {
+        background: var(--coral-red);
+      }
+
+      .chat-msg.theirs {
+        align-self: flex-start;
+        background: var(--hover-cream);
+        color: var(--ink-black);
+      }
+
+      .chat-msg-tag {
+        display: inline-block;
+        flex-shrink: 0;
+        padding: 1px 5px;
+        border: 1.5px solid var(--ink-black);
+        border-radius: 5px;
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--surface-white);
+        background: var(--cobalt-blue);
+      }
+
+      .chat-msg-tag[data-sender='O'] {
+        background: var(--coral-red);
+      }
+
+      .chat-typing-row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: rgba(17, 17, 17, 0.78);
+        padding-inline: 2px;
+        flex-shrink: 0;
+      }
+
+      .quick-chat-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        overflow-x: auto;
+        padding: 1px 1px 2px;
+        flex-shrink: 0;
+        scrollbar-width: none;
+      }
+
+      .quick-chat-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .quick-chat-chip {
+        flex: 0 0 auto;
+        padding: 3px 8px;
+        border: 2px solid var(--ink-black);
+        border-radius: 8px;
+        background: var(--surface-offwhite);
+        color: var(--ink-black);
+        box-shadow: 2px 2px 0px var(--ink-black);
+        font-family: var(--font-display);
+        font-size: 0.72rem;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 80ms ease, box-shadow 80ms ease, background-color 120ms ease;
+      }
+
+      .quick-chat-chip:hover {
+        background: var(--hover-cream);
+      }
+
+      .quick-chat-chip:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .chat-input-bar {
+        display: flex;
+        align-items: stretch;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .chat-input {
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 36px;
+        padding: 6px 10px;
+        border: 2px solid var(--ink-black);
+        border-radius: 9px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        font-family: var(--font-display);
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .chat-input::placeholder {
+        color: rgba(17, 17, 17, 0.42);
+      }
+
+      .chat-input:focus-visible {
+        outline: 2.5px solid var(--cobalt-blue);
+        outline-offset: 1px;
+      }
+
+      .chat-send-btn {
+        min-height: 36px;
+        padding: 6px 13px;
+        border: 2px solid var(--ink-black);
+        border-radius: 9px;
+        background: var(--mint-green);
+        color: var(--ink-black);
+        box-shadow: 2px 2px 0px var(--ink-black);
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 800;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: transform 80ms ease, box-shadow 80ms ease;
+      }
+
+      .chat-send-btn:hover {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0px var(--ink-black);
+      }
+
+      .chat-send-btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 0px 0px 0px var(--ink-black);
+      }
+
+      .chat-toast {
+        max-width: min(88vw, 310px);
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 12px;
+        border: var(--border-3);
+        border-radius: 12px;
+        background: var(--surface-white);
+        color: var(--ink-black);
+        box-shadow: 4px 4px 0px var(--ink-black);
+        font-family: var(--font-display);
+        font-size: 0.82rem;
+        font-weight: 800;
+        cursor: pointer;
+        animation: emotePop 180ms var(--ease-spring) both;
+      }
+
+      .chat-toast-sender {
+        padding: 1px 6px;
+        border: 2px solid var(--ink-black);
+        border-radius: 6px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--surface-white);
+        background: var(--cobalt-blue);
+        flex-shrink: 0;
+      }
+
+      .chat-toast-sender[data-sender='O'] {
+        background: var(--coral-red);
+      }
+
+      .chat-toast-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      @keyframes drawerSlideUp {
+        0% {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
       .status-row {
         width: 100%;
         display: flex;
@@ -1096,7 +1502,10 @@
          ===================================================================== */
       @media (prefers-reduced-motion: reduce) {
         .thinking-spin,
-        .score-card.bump {
+        .score-card.bump,
+        .typing-dot,
+        .chat-drawer,
+        .chat-toast {
           animation: none !important;
         }
         .piece-x .stroke-1,
@@ -1109,8 +1518,11 @@
       }
 
       @media (max-width: 500px) {
-        body {
-          padding-top: 62px;
+        body,
+        body[data-mode='online'] {
+          justify-content: flex-start;
+          padding-top: 64px;
+          padding-bottom: 24px;
         }
         .app-shell {
           gap: 11px;
@@ -1130,6 +1542,15 @@
         }
         .online-divider-or {
           text-align: center;
+        }
+        .chat-drawer {
+          position: fixed;
+          left: 12px;
+          right: 12px;
+          bottom: 12px;
+          z-index: 35;
+          max-height: 240px;
+          animation: drawerSlideUp 180ms var(--ease-snap) both;
         }
         .score-card {
           padding: 9px 6px;
@@ -1330,16 +1751,92 @@
               <span id="online-status-dot" class="status-dot" data-state="waiting"></span>
               <span id="online-status-label">Waiting for opponent to join...</span>
             </div>
-            <div id="online-emote-bar" class="emote-bar" role="group" aria-label="Quick emotes" hidden>
-              <button class="emote-btn" type="button" data-emote="👏" aria-label="Send clap emote">👏</button>
-              <button class="emote-btn" type="button" data-emote="🔥" aria-label="Send fire emote">🔥</button>
-              <button class="emote-btn" type="button" data-emote="😅" aria-label="Send sweat smile emote">😅</button>
+            <div id="online-comms-group" class="online-comms-group" hidden>
+              <div id="online-emote-bar" class="emote-bar" role="group" aria-label="Quick emotes">
+                <button class="emote-btn" type="button" data-emote="👏" aria-label="Send clap emote">👏</button>
+                <button class="emote-btn" type="button" data-emote="🔥" aria-label="Send fire emote">🔥</button>
+                <button class="emote-btn" type="button" data-emote="😅" aria-label="Send sweat smile emote">😅</button>
+              </div>
+              <div class="chat-toggle-wrap">
+                <button
+                  id="chat-toggle-btn"
+                  class="chat-toggle-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="chat-drawer"
+                >
+                  <span>💬 Chat</span>
+                  <span id="chat-unread-badge" class="chat-unread-badge" hidden>0</span>
+                </button>
+                <span
+                  id="chat-typing-pill"
+                  class="chat-typing-pill"
+                  aria-label="Opponent is typing"
+                  hidden
+                >
+                  <span class="typing-dots" aria-hidden="true">
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                    <span class="typing-dot"></span>
+                  </span>
+                </span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Solid-filled Neo-Brutalist turn / outcome badge & opponent emote -->
+      <!-- Collapsible Neo-Brutalist In-Game Chat Card / Mobile Slide-Up Drawer -->
+      <section
+        id="chat-drawer"
+        class="chat-drawer"
+        aria-label="In-Game Chat"
+        hidden
+      >
+        <div class="chat-drawer-header">
+          <span class="chat-drawer-title">Match Chat</span>
+          <button
+            id="chat-close-btn"
+            class="chat-close-btn"
+            type="button"
+            aria-label="Close chat"
+            title="Close chat"
+          >
+            ✕
+          </button>
+        </div>
+        <div id="chat-messages" class="chat-messages" role="log" aria-live="polite">
+          <div id="chat-empty" class="chat-empty">No messages yet — say hi or tap a quick reply!</div>
+        </div>
+        <div id="chat-typing-row" class="chat-typing-row" aria-live="polite" hidden>
+          <span id="chat-typing-label">Opponent (O) is typing...</span>
+          <span class="typing-dots" aria-hidden="true">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </span>
+        </div>
+        <div class="quick-chat-row" role="group" aria-label="Quick chat replies">
+          <button class="quick-chat-chip" type="button" data-quick-chat="Good game!">Good game!</button>
+          <button class="quick-chat-chip" type="button" data-quick-chat="Nice move!">Nice move!</button>
+          <button class="quick-chat-chip" type="button" data-quick-chat="Rematch?">Rematch?</button>
+          <button class="quick-chat-chip" type="button" data-quick-chat="Close one!">Close one!</button>
+        </div>
+        <form id="chat-form" class="chat-input-bar" novalidate>
+          <input
+            id="chat-input"
+            class="chat-input"
+            type="text"
+            maxlength="140"
+            autocomplete="off"
+            placeholder="Say something..."
+            aria-label="Chat message"
+          />
+          <button id="chat-send-btn" class="chat-send-btn" type="submit">Send</button>
+        </form>
+      </section>
+
+      <!-- Solid-filled Neo-Brutalist turn / outcome badge, emote & chat preview toast -->
       <div class="status-row">
         <div
           id="status-pill"
@@ -1353,6 +1850,10 @@
           <span id="status-text">Player X's Turn</span>
         </div>
         <div id="emote-bubble" class="emote-bubble" role="status" aria-live="polite" hidden></div>
+        <button id="chat-toast" class="chat-toast" type="button" hidden aria-live="polite">
+          <span id="chat-toast-sender" class="chat-toast-sender" data-sender="O">O</span>
+          <span id="chat-toast-text" class="chat-toast-text"></span>
+        </button>
       </div>
 
       <!-- Solid off-white 3x3 board with thick 4px border & 8px offset shadow -->
@@ -2020,6 +2521,35 @@
             });
           }
 
+          function playChatSent() {
+            playTone({
+              freqStart: 700,
+              freqEnd: 950,
+              duration: 0.04,
+              type: 'sine',
+              gainPeak: 0.09,
+            });
+          }
+
+          function playChatReceived() {
+            playTone({
+              freqStart: 520,
+              freqEnd: 520,
+              duration: 0.045,
+              type: 'sine',
+              gainPeak: 0.1,
+              delay: 0,
+            });
+            playTone({
+              freqStart: 660,
+              freqEnd: 660,
+              duration: 0.08,
+              type: 'sine',
+              gainPeak: 0.11,
+              delay: 0.042,
+            });
+          }
+
           function setMusicMuted(value) {
             musicMuted = Boolean(value);
             if (musicMuted) {
@@ -2064,6 +2594,8 @@
             playDraw,
             playClick,
             playShutter,
+            playChatSent,
+            playChatReceived,
             setMusicMuted,
             setSfxMuted,
             isMusicMuted,
@@ -2336,6 +2868,9 @@
         const ROOM_NAMESPACE = 'tttnb-v1-';
         const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
         const QUICK_EMOTES = ['👏', '🔥', '😅'];
+        const MAX_CHAT_LENGTH = 140;
+        const TYPING_THROTTLE_MS = 1500;
+        const TYPING_PAUSE_MS = 2500;
 
         const state = {
           board: Array(9).fill(null),
@@ -2353,6 +2888,13 @@
             roomCode: '',
             bannerText: '',
             bannerTone: 'info',
+          },
+          chat: {
+            messages: [], // { sender: 'X' | 'O', text: string, timestamp: number }
+            activity: [], // { kind: 'chat' | 'emote', sender, text?, emoji?, timestamp }
+            isOpen: false,
+            unread: 0,
+            opponentTyping: false,
           },
         };
 
@@ -2401,12 +2943,261 @@
         const copyLinkBtn = document.getElementById('copy-link-btn');
         const onlineStatusDot = document.getElementById('online-status-dot');
         const onlineStatusLabel = document.getElementById('online-status-label');
+        const onlineCommsGroup = document.getElementById('online-comms-group');
         const onlineEmoteBar = document.getElementById('online-emote-bar');
         const emoteButtons = Array.from(document.querySelectorAll('.emote-btn'));
         const emoteBubble = document.getElementById('emote-bubble');
 
+        // Chat UI elements
+        const chatToggleBtn = document.getElementById('chat-toggle-btn');
+        const chatUnreadBadge = document.getElementById('chat-unread-badge');
+        const chatTypingPill = document.getElementById('chat-typing-pill');
+        const chatDrawer = document.getElementById('chat-drawer');
+        const chatCloseBtn = document.getElementById('chat-close-btn');
+        const chatMessagesEl = document.getElementById('chat-messages');
+        const chatEmptyEl = document.getElementById('chat-empty');
+        const chatTypingRow = document.getElementById('chat-typing-row');
+        const chatTypingLabel = document.getElementById('chat-typing-label');
+        const quickChatButtons = Array.from(document.querySelectorAll('.quick-chat-chip'));
+        const chatForm = document.getElementById('chat-form');
+        const chatInput = document.getElementById('chat-input');
+        const chatToast = document.getElementById('chat-toast');
+        const chatToastSender = document.getElementById('chat-toast-sender');
+        const chatToastText = document.getElementById('chat-toast-text');
+
         const cellButtons = [];
         let emoteTimerId = null;
+        let chatToastTimerId = null;
+        let typingStopTimerId = null;
+        let opponentTypingTimerId = null;
+        let lastTypingSentAt = 0;
+        let localIsTyping = false;
+
+        function sanitizeChatText(raw) {
+          if (typeof raw !== 'string') return '';
+          const cleaned = raw
+            .replace(/[\u0000-\u001F\u007F]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+          if (!cleaned) return '';
+          return cleaned.slice(0, MAX_CHAT_LENGTH);
+        }
+
+        function clearChatToast() {
+          if (chatToastTimerId !== null) {
+            clearTimeout(chatToastTimerId);
+            chatToastTimerId = null;
+          }
+          chatToast.setAttribute('hidden', '');
+        }
+
+        function showChatToast(sender, text) {
+          clearChatToast();
+          chatToastSender.dataset.sender = sender;
+          chatToastSender.textContent = sender;
+          chatToastText.textContent = text;
+          chatToast.removeAttribute('hidden');
+          chatToast.style.animation = 'none';
+          void chatToast.offsetWidth;
+          chatToast.style.animation = '';
+          chatToastTimerId = window.setTimeout(() => {
+            chatToastTimerId = null;
+            chatToast.setAttribute('hidden', '');
+          }, 3000);
+        }
+
+        function clearOpponentTypingTimer() {
+          if (opponentTypingTimerId !== null) {
+            clearTimeout(opponentTypingTimerId);
+            opponentTypingTimerId = null;
+          }
+        }
+
+        function setOpponentTyping(isTyping) {
+          clearOpponentTypingTimer();
+          state.chat.opponentTyping = Boolean(isTyping);
+          if (state.chat.opponentTyping) {
+            opponentTypingTimerId = window.setTimeout(() => {
+              opponentTypingTimerId = null;
+              state.chat.opponentTyping = false;
+              renderChatUI();
+            }, 4000);
+          }
+          renderChatUI();
+        }
+
+        function sendTypingState(isTyping) {
+          if (typingStopTimerId !== null) {
+            clearTimeout(typingStopTimerId);
+            typingStopTimerId = null;
+          }
+          const canSend =
+            state.mode === 'online' &&
+            state.online.status === 'connected' &&
+            (state.online.role === 'X' || state.online.role === 'O');
+
+          if (!canSend) {
+            localIsTyping = false;
+            lastTypingSentAt = 0;
+            return;
+          }
+
+          if (isTyping) {
+            const now = Date.now();
+            if (!localIsTyping || now - lastTypingSentAt >= TYPING_THROTTLE_MS) {
+              localIsTyping = true;
+              lastTypingSentAt = now;
+              OnlineManager.send({
+                type: 'TYPING',
+                isTyping: true,
+                sender: state.online.role,
+              });
+            }
+            typingStopTimerId = window.setTimeout(() => {
+              typingStopTimerId = null;
+              sendTypingState(false);
+            }, TYPING_PAUSE_MS);
+          } else if (localIsTyping) {
+            localIsTyping = false;
+            lastTypingSentAt = 0;
+            OnlineManager.send({
+              type: 'TYPING',
+              isTyping: false,
+              sender: state.online.role,
+            });
+          }
+        }
+
+        function renderChatMessages() {
+          const list = state.chat.messages;
+          if (list.length === 0) {
+            chatMessagesEl.replaceChildren(chatEmptyEl);
+            chatEmptyEl.removeAttribute('hidden');
+            return;
+          }
+          chatEmptyEl.setAttribute('hidden', '');
+          const myRole = state.online.role === 'O' ? 'O' : 'X';
+          const frag = document.createDocumentFragment();
+          for (const item of list) {
+            const isMine = item.sender === myRole;
+            const bubble = document.createElement('div');
+            bubble.className = isMine ? 'chat-msg mine' : 'chat-msg theirs';
+            bubble.dataset.sender = item.sender;
+
+            if (!isMine) {
+              const tag = document.createElement('span');
+              tag.className = 'chat-msg-tag';
+              tag.dataset.sender = item.sender;
+              tag.textContent = item.sender;
+              bubble.appendChild(tag);
+            }
+
+            const body = document.createElement('span');
+            body.className = 'chat-msg-text';
+            body.textContent = item.text;
+            bubble.appendChild(body);
+            frag.appendChild(bubble);
+          }
+          chatMessagesEl.replaceChildren(frag);
+          chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        }
+
+        function renderChatUI() {
+          const isConnected = state.mode === 'online' && state.online.status === 'connected';
+          if (!isConnected) {
+            state.chat.isOpen = false;
+            state.chat.opponentTyping = false;
+            chatToggleBtn.setAttribute('aria-expanded', 'false');
+            chatDrawer.setAttribute('hidden', '');
+            chatUnreadBadge.setAttribute('hidden', '');
+            chatTypingPill.setAttribute('hidden', '');
+            chatTypingRow.setAttribute('hidden', '');
+            clearChatToast();
+            return;
+          }
+
+          const isOpen = state.chat.isOpen;
+          chatToggleBtn.setAttribute('aria-expanded', String(isOpen));
+          chatDrawer.toggleAttribute('hidden', !isOpen);
+
+          const showUnread = !isOpen && state.chat.unread > 0;
+          chatUnreadBadge.toggleAttribute('hidden', !showUnread);
+          if (showUnread) {
+            chatUnreadBadge.textContent = state.chat.unread > 99 ? '99+' : String(state.chat.unread);
+          }
+
+          const opponentRole = state.online.role === 'X' ? 'O' : 'X';
+          const isTyping = state.chat.opponentTyping;
+          chatTypingPill.toggleAttribute('hidden', isOpen || !isTyping);
+          chatTypingRow.toggleAttribute('hidden', !isOpen || !isTyping);
+          if (isTyping) {
+            chatTypingLabel.textContent = `Opponent (${opponentRole}) is typing...`;
+          }
+
+          if (isOpen) {
+            chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+          }
+        }
+
+        function setChatOpen(open, playSound = false) {
+          const isConnected = state.mode === 'online' && state.online.status === 'connected';
+          if (!isConnected && open) return;
+          state.chat.isOpen = Boolean(open);
+          if (state.chat.isOpen) {
+            state.chat.unread = 0;
+            clearChatToast();
+          }
+          if (playSound) AudioEngine.playClick();
+          renderChatUI();
+          if (state.chat.isOpen) {
+            chatInput.focus();
+          }
+        }
+
+        function resetChatSession() {
+          clearChatToast();
+          clearOpponentTypingTimer();
+          if (typingStopTimerId !== null) {
+            clearTimeout(typingStopTimerId);
+            typingStopTimerId = null;
+          }
+          localIsTyping = false;
+          lastTypingSentAt = 0;
+          chatInput.value = '';
+          state.chat = {
+            messages: [],
+            activity: [],
+            isOpen: false,
+            unread: 0,
+            opponentTyping: false,
+          };
+          renderChatMessages();
+          renderChatUI();
+        }
+
+        function sendChatMessage(rawText) {
+          if (state.mode !== 'online' || state.online.status !== 'connected') return;
+          const text = sanitizeChatText(rawText);
+          if (!text) return;
+
+          const sender = state.online.role === 'O' ? 'O' : 'X';
+          const timestamp = Date.now();
+          sendTypingState(false);
+          chatInput.value = '';
+
+          state.chat.messages.push({ sender, text, timestamp });
+          state.chat.activity.push({ kind: 'chat', sender, text, timestamp });
+
+          OnlineManager.send({
+            type: 'CHAT',
+            sender,
+            text,
+            timestamp,
+          });
+          AudioEngine.playChatSent();
+          renderChatMessages();
+          renderChatUI();
+        }
 
         function normalizeRoomCode(raw) {
           return String(raw || '')
@@ -2454,6 +3245,8 @@
           onlinePanel.toggleAttribute('hidden', !isOnline);
           if (!isOnline) {
             emoteBubble.setAttribute('hidden', '');
+            onlineCommsGroup.setAttribute('hidden', '');
+            renderChatUI();
             newRoundBtn.disabled = false;
             resetScoresBtn.disabled = false;
             return;
@@ -2474,6 +3267,7 @@
 
           if (!inRoom) {
             onlineStatusLabel.textContent = '';
+            onlineCommsGroup.setAttribute('hidden', '');
             if (bannerText) {
               onlineLobbyBanner.textContent = bannerText;
               onlineLobbyBanner.dataset.tone = bannerTone || 'info';
@@ -2513,8 +3307,9 @@
 
             onlineStatusDot.dataset.state = dotState;
             onlineStatusLabel.textContent = statusMsg;
-            onlineEmoteBar.toggleAttribute('hidden', status !== 'connected');
+            onlineCommsGroup.toggleAttribute('hidden', status !== 'connected');
           }
+          renderChatUI();
         }
 
         function clearRoomQueryParam() {
@@ -2722,8 +3517,40 @@
               if (state.online.status !== 'connected') return;
               if (typeof raw.emoji === 'string' && QUICK_EMOTES.includes(raw.emoji)) {
                 showEmoteBubble('Opponent', raw.emoji);
+                state.chat.activity.push({
+                  kind: 'emote',
+                  sender: senderRole,
+                  emoji: raw.emoji,
+                  timestamp: Date.now(),
+                });
                 AudioEngine.playClick();
               }
+              return;
+            }
+
+            if (raw.type === 'CHAT') {
+              if (state.online.status !== 'connected') return;
+              const text = sanitizeChatText(raw.text);
+              if (!text) return;
+              const timestamp = typeof raw.timestamp === 'number' ? raw.timestamp : Date.now();
+              clearOpponentTypingTimer();
+              state.chat.opponentTyping = false;
+              state.chat.messages.push({ sender: senderRole, text, timestamp });
+              state.chat.activity.push({ kind: 'chat', sender: senderRole, text, timestamp });
+              AudioEngine.playChatReceived();
+              if (!state.chat.isOpen) {
+                state.chat.unread += 1;
+                showChatToast(senderRole, text);
+              }
+              renderChatMessages();
+              renderChatUI();
+              return;
+            }
+
+            if (raw.type === 'TYPING') {
+              if (state.online.status !== 'connected') return;
+              if (raw.sender !== senderRole) return;
+              setOpponentTyping(Boolean(raw.isTyping));
               return;
             }
 
@@ -2736,6 +3563,15 @@
 
           function handleOpponentDisconnected() {
             clearConnectTimeout();
+            clearOpponentTypingTimer();
+            if (typingStopTimerId !== null) {
+              clearTimeout(typingStopTimerId);
+              typingStopTimerId = null;
+            }
+            localIsTyping = false;
+            lastTypingSentAt = 0;
+            state.chat.opponentTyping = false;
+            state.chat.isOpen = false;
             if (conn) {
               try {
                 conn.close();
@@ -2760,6 +3596,7 @@
               }
               state.online.status = 'connected';
               if (isHost) {
+                resetChatSession();
                 resetBoardForOnlineSession('X', 1, false);
                 send({
                   type: 'WELCOME',
@@ -2815,6 +3652,7 @@
           async function createRoom() {
             destroyPeerResources(false);
             clearRoomQueryParam();
+            resetChatSession();
             hostRetries = 0;
 
             state.online = {
@@ -2926,6 +3764,7 @@
             }
 
             destroyPeerResources(false);
+            resetChatSession();
             state.online = {
               status: 'connecting',
               role: 'O',
@@ -2997,6 +3836,7 @@
           function leaveRoom(silent = false) {
             destroyPeerResources(true);
             clearRoomQueryParam();
+            resetChatSession();
             state.online = {
               status: 'idle',
               role: null,
@@ -3518,11 +4358,47 @@
               if (!QUICK_EMOTES.includes(emoji)) return;
               AudioEngine.playClick();
               showEmoteBubble('You', emoji);
+              state.chat.activity.push({
+                kind: 'emote',
+                sender: state.online.role === 'O' ? 'O' : 'X',
+                emoji,
+                timestamp: Date.now(),
+              });
               OnlineManager.send({
                 type: 'EMOTE',
                 emoji,
                 from: state.online.role,
               });
+            });
+          });
+
+          chatToggleBtn.addEventListener('click', () => {
+            setChatOpen(!state.chat.isOpen, true);
+          });
+
+          chatCloseBtn.addEventListener('click', () => {
+            setChatOpen(false, true);
+          });
+
+          chatToast.addEventListener('click', () => {
+            setChatOpen(true, true);
+          });
+
+          chatInput.addEventListener('input', () => {
+            if (state.mode !== 'online' || state.online.status !== 'connected') return;
+            const hasContent = sanitizeChatText(chatInput.value).length > 0;
+            sendTypingState(hasContent);
+          });
+
+          chatForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendChatMessage(chatInput.value);
+          });
+
+          quickChatButtons.forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const phrase = chip.dataset.quickChat || '';
+              sendChatMessage(phrase);
             });
           });
 
@@ -3896,9 +4772,122 @@
             }
           }
 
+          function wrapChatLines(ctx, fullText, maxWidth) {
+            const words = fullText.split(' ');
+            const lines = [];
+            let current = '';
+
+            const truncateToFit = (str) => {
+              let out = str;
+              while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) {
+                out = out.slice(0, -1);
+              }
+              return `${out}…`;
+            };
+
+            for (let i = 0; i < words.length; i++) {
+              const word = words[i];
+              const candidate = current ? `${current} ${word}` : word;
+              if (ctx.measureText(candidate).width <= maxWidth) {
+                current = candidate;
+                continue;
+              }
+              if (!current) {
+                // Single long word with no spaces
+                if (lines.length === 0) {
+                  let head = word;
+                  while (head.length > 1 && ctx.measureText(head).width > maxWidth) {
+                    head = head.slice(0, -1);
+                  }
+                  lines.push(head);
+                  const tail = word.slice(head.length);
+                  if (tail) {
+                    current = tail;
+                  }
+                } else {
+                  lines.push(truncateToFit(word));
+                  return lines.slice(0, 2);
+                }
+              } else {
+                lines.push(current);
+                if (lines.length >= 2) {
+                  lines[1] = truncateToFit(`${lines[1]} ${words.slice(i).join(' ')}`);
+                  return lines.slice(0, 2);
+                }
+                current = word;
+              }
+            }
+
+            if (current) {
+              if (lines.length >= 2) {
+                lines[1] = truncateToFit(`${lines[1]} ${current}`);
+              } else if (ctx.measureText(current).width > maxWidth) {
+                lines.push(truncateToFit(current));
+              } else {
+                lines.push(current);
+              }
+            }
+
+            return lines.slice(0, 2);
+          }
+
           function captureGameScreenshot() {
             const W = 1080;
-            const H = 1350;
+            const sbWidth = 680;
+            const sbGap = 18;
+            const cardW = (sbWidth - sbGap * 2) / 3;
+            const cardH = 148;
+            const sbStartX = (W - sbWidth) / 2;
+            const sbY = 994;
+
+            const recentActivity =
+              state.mode === 'online' ? state.chat.activity.slice(-5) : [];
+            const hasActivity = recentActivity.length > 0;
+
+            const measureCanvas = document.createElement('canvas');
+            const mCtx = measureCanvas.getContext('2d');
+            if (!mCtx) return '';
+
+            const chatCardX = sbStartX;
+            const chatCardW = sbWidth;
+            const chatInnerPadX = 24;
+            const chatInnerW = chatCardW - chatInnerPadX * 2;
+            const maxBubbleW = Math.floor(chatInnerW * 0.86);
+            const rowGap = 14;
+            const chatCardY = sbY + cardH + 36;
+            const chatHeaderH = 56;
+            const chatBottomPad = 24;
+
+            const layoutItems = [];
+            let activityHeightSum = 0;
+
+            if (hasActivity) {
+              mCtx.font = '700 21px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+              for (const item of recentActivity) {
+                if (item.kind === 'emote') {
+                  const chipH = 44;
+                  const chipW = 118;
+                  layoutItems.push({ item, height: chipH, width: chipW, lines: [] });
+                  activityHeightSum += chipH;
+                } else {
+                  const display = `${item.sender}: ${item.text}`;
+                  const lines = wrapChatLines(mCtx, display, maxBubbleW - 36);
+                  const widest = lines.reduce(
+                    (acc, ln) => Math.max(acc, Math.ceil(mCtx.measureText(ln).width)),
+                    0
+                  );
+                  const bubbleW = Math.min(maxBubbleW, Math.max(132, widest + 36));
+                  const bubbleH = lines.length > 1 ? 74 : 46;
+                  layoutItems.push({ item, height: bubbleH, width: bubbleW, lines });
+                  activityHeightSum += bubbleH;
+                }
+              }
+              activityHeightSum += Math.max(0, layoutItems.length - 1) * rowGap;
+            }
+
+            const chatCardH = hasActivity ? chatHeaderH + activityHeightSum + chatBottomPad : 0;
+            const H = hasActivity ? chatCardY + chatCardH + 104 : 1350;
+
             const canvas = document.createElement('canvas');
             canvas.width = W;
             canvas.height = H;
@@ -4099,13 +5088,6 @@
             }
 
             // 5. Live Scoreboard Cards (X WINS, DRAWS, O WINS)
-            const sbWidth = 680;
-            const sbGap = 18;
-            const cardW = (sbWidth - sbGap * 2) / 3;
-            const cardH = 148;
-            const sbStartX = (W - sbWidth) / 2;
-            const sbY = 994;
-
             const activeTurnOnline = state.mode !== 'online' || state.online.status === 'connected';
             const xActive = activeTurnOnline && state.phase === 'playing' && state.currentPlayer === 'X';
             const oActive =
@@ -4152,12 +5134,73 @@
               ctx.fillText(card.value, cx + cardW / 2, sbY + 102);
             });
 
+            // 5B. Online Match Chat & Reactions Strip (Last 5 chronological entries)
+            if (hasActivity) {
+              drawNeoPill(ctx, chatCardX, chatCardY, chatCardW, chatCardH, 22, '#FFFFFF', 6, 3);
+
+              ctx.textAlign = 'left';
+              ctx.textBaseline = 'middle';
+              ctx.font = '800 17px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+              ctx.fillStyle = '#111111';
+              ctx.fillText('MATCH CHAT & REACTIONS', chatCardX + chatInnerPadX, chatCardY + 30);
+
+              let cursorY = chatCardY + chatHeaderH;
+              for (const entry of layoutItems) {
+                const { item, width: itemW, height: itemH, lines } = entry;
+                const isPlayerX = item.sender === 'X';
+                const itemX = isPlayerX
+                  ? chatCardX + chatInnerPadX
+                  : chatCardX + chatCardW - chatInnerPadX - itemW;
+
+                if (item.kind === 'emote') {
+                  drawNeoPill(ctx, itemX, cursorY, itemW, itemH, 12, '#FFF5B8', 3, 2);
+
+                  // Player X/O badge inside reaction chip
+                  const tagFill = isPlayerX ? '#0055FF' : '#FF3B30';
+                  const tagX = itemX + 12;
+                  const tagY = cursorY + (itemH - 28) / 2;
+                  drawRoundedRect(ctx, tagX, tagY, 34, 28, 7);
+                  ctx.fillStyle = tagFill;
+                  ctx.fill();
+                  ctx.lineWidth = 2;
+                  ctx.strokeStyle = '#111111';
+                  ctx.stroke();
+
+                  ctx.textAlign = 'center';
+                  ctx.textBaseline = 'middle';
+                  ctx.font = '700 17px "JetBrains Mono", ui-monospace, monospace';
+                  ctx.fillStyle = '#FFFFFF';
+                  ctx.fillText(item.sender, tagX + 17, tagY + 15);
+
+                  ctx.font = '24px "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif';
+                  ctx.fillText(item.emoji, itemX + itemW - 32, cursorY + itemH / 2 + 2);
+                } else {
+                  const bubbleFill = isPlayerX ? '#0055FF' : '#FF3B30';
+                  drawNeoPill(ctx, itemX, cursorY, itemW, itemH, 13, bubbleFill, 3, 2);
+
+                  ctx.textAlign = 'left';
+                  ctx.textBaseline = 'middle';
+                  ctx.font = '700 21px "Bricolage Grotesque", system-ui, -apple-system, sans-serif';
+                  ctx.fillStyle = '#FFFFFF';
+                  if (lines.length === 1) {
+                    ctx.fillText(lines[0], itemX + 18, cursorY + itemH / 2 + 1);
+                  } else {
+                    ctx.fillText(lines[0], itemX + 18, cursorY + 24);
+                    ctx.fillText(lines[1], itemX + 18, cursorY + 51);
+                  }
+                }
+
+                cursorY += itemH + rowGap;
+              }
+            }
+
             // 6. Clean Footer Watermark
+            const footerY = hasActivity ? H - 46 : 1252;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.font = '700 22px "JetBrains Mono", ui-monospace, monospace';
             ctx.fillStyle = 'rgba(17, 17, 17, 0.78)';
-            ctx.fillText('PLAYED ON TIC-TAC-TOE', W / 2, 1252);
+            ctx.fillText('PLAYED ON TIC-TAC-TOE', W / 2, footerY);
 
             const dataUrl = canvas.toDataURL('image/png');
             const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);

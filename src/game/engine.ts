@@ -20,6 +20,52 @@ export interface WinResult {
 export const ROOM_NAMESPACE = 'tttnb-v1-';
 export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const QUICK_EMOTES = ['👏', '🔥', '😅'] as const;
+export const MAX_CHAT_LENGTH = 140;
+
+export interface ChatPayload {
+  type: 'CHAT';
+  sender: Player;
+  text: string;
+  timestamp: number;
+}
+
+export interface TypingPayload {
+  type: 'TYPING';
+  isTyping: boolean;
+  sender: Player;
+}
+
+export type SessionActivityItem =
+  | {
+      kind: 'chat';
+      sender: Player;
+      text: string;
+      timestamp: number;
+    }
+  | {
+      kind: 'emote';
+      sender: Player;
+      emoji: string;
+      timestamp: number;
+    };
+
+export function sanitizeChatText(raw: unknown, maxLength: number = MAX_CHAT_LENGTH): string {
+  if (typeof raw !== 'string') return '';
+  const cleaned = raw
+    .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!cleaned) return '';
+  return cleaned.slice(0, maxLength);
+}
+
+export function getRecentScreenshotActivity(
+  items: ReadonlyArray<SessionActivityItem>,
+  limit: number = 5
+): SessionActivityItem[] {
+  if (!Array.isArray(items) || items.length === 0 || limit <= 0) return [];
+  return items.slice(-limit);
+}
 
 export function normalizeRoomCode(raw: string): string {
   return String(raw || '')
