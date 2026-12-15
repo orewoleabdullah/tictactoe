@@ -10,7 +10,8 @@ export type OnlineConnectionStatus =
   | 'connected'
   | 'invalid-code'
   | 'disconnected'
-  | 'offline';
+  | 'offline'
+  | 'error';
 
 export interface WinResult {
   winner: Player;
